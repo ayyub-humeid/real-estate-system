@@ -17,7 +17,7 @@ class LeadResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = Lead::class;
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
-    protected static ?string $navigationGroup = '💼 CRM';
+    protected static ?string $navigationGroup = 'CRM';
 
     public static function getNavigationLabel(): string
     {
@@ -26,7 +26,7 @@ class LeadResource extends Resource
 
     public static function getNavigationGroup(): ?string
     {
-        return '💼 ' . __('crm.navigation.crm');
+        return '' . __('crm.navigation.crm');
     }
 
     public static function getModelLabel(): string

@@ -23,7 +23,7 @@ class PaymentResource extends Resource
 {
     protected static ?string $model = Payment::class;
     protected static ?string $navigationIcon = 'heroicon-o-banknotes';
-    protected static ?string $navigationGroup = '💼 Operations';
+    protected static ?string $navigationGroup = 'Operations';
     protected static ?int $navigationSort = 6;
 
     public static function getModelLabel(): string
@@ -40,7 +40,7 @@ class PaymentResource extends Resource
     }
     public static function getNavigationGroup(): ?string
     {
-        return __('💼 Operations');
+        return __('Operations');
     }
 
     /** The badge intentionally means "needs review", not a mixed-currency total. */

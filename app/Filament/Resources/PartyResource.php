@@ -15,7 +15,7 @@ class PartyResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = Party::class;
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
-    protected static ?string $navigationGroup = '🏠 Properties';
+    protected static ?string $navigationGroup = 'Properties';
 
     private static function companyField(): Forms\Components\Component
     {

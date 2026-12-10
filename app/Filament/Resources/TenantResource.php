@@ -19,7 +19,7 @@ class TenantResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = Tenant::class;
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
-    protected static ?string $navigationGroup = '👥 People';
+    protected static ?string $navigationGroup = 'People';
     protected static ?int $navigationSort = 1;
 
     public static function getModelLabel(): string
@@ -34,7 +34,7 @@ class TenantResource extends Resource
 
     public static function getNavigationGroup(): ?string
     {
-        return '👥 '.__('tenant.resource.navigation');
+        return ''.__('tenant.resource.navigation');
     }
 
     // 🔥 PERFORMANCE: Eager Loading Strategy

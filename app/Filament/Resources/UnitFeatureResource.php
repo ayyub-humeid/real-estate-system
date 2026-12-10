@@ -19,7 +19,7 @@ class UnitFeatureResource extends Resource
     protected static ?string $model = UnitFeature::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-sparkles';
-    protected static ?string $navigationGroup = '🏠 Properties';
+    protected static ?string $navigationGroup = 'Properties';
     protected static ?int $navigationSort = 3;
     protected static ?string $modelLabel = 'Unit Feature';
     protected static ?string $pluralModelLabel = 'Unit Features';

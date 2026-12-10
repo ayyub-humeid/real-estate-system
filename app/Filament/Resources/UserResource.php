@@ -21,7 +21,7 @@ class UserResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = User::class;
     protected static ?string $navigationIcon = 'heroicon-o-users';
-    protected static ?string $navigationGroup = '🏢 Core';
+    protected static ?string $navigationGroup = 'Core';
     protected static ?int $navigationSort = 3;
 
 

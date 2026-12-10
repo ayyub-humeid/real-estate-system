@@ -21,7 +21,7 @@ class LeaseResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = Lease::class;
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
-    protected static ?string $navigationGroup = '💼 Operations';
+    protected static ?string $navigationGroup = 'Operations';
     protected static ?int $navigationSort = 1;
     protected static bool $shouldRegisterNavigation = false;
 

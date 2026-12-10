@@ -16,7 +16,7 @@ class RentalRequestResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = RentalRequest::class;
     protected static ?string $navigationIcon = 'heroicon-o-clipboard-document-list';
-    protected static ?string $navigationGroup = '💼 Operations';
+    protected static ?string $navigationGroup = 'Operations';
     protected static ?int $navigationSort = 4;
     protected static bool $shouldRegisterNavigation = false;
     protected static ?string $modelLabel = 'Rental Request';

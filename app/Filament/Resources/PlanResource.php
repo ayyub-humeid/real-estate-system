@@ -20,7 +20,7 @@ class PlanResource extends Resource
     protected static ?string $model = Plan::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-currency-dollar';
-    protected static ?string $navigationGroup = '🏢 Core';
+    protected static ?string $navigationGroup = 'Core';
     protected static ?int $navigationSort = 3;
 
     public static function shouldRegisterNavigation(): bool

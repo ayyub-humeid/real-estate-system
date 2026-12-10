@@ -17,7 +17,7 @@ class PropertyAcquisitionResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = PropertyAcquisition::class;
     protected static ?string $navigationIcon = 'heroicon-o-document-check';
-    protected static ?string $navigationGroup = '🏠 Properties';
+    protected static ?string $navigationGroup = 'Properties';
 
     private static function companyField(): Forms\Components\Component
     {

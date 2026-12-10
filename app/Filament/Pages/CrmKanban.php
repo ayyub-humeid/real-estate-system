@@ -30,7 +30,7 @@ class CrmKanban extends Page
     }
     public static function getNavigationGroup(): ?string
     {
-        return '💼 ' . __('crm.navigation.crm');
+        return '' . __('crm.navigation.crm');
     }
     public function getTitle(): string
     {

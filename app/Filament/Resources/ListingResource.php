@@ -25,7 +25,7 @@ class ListingResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = Listing::class;
     protected static ?string $navigationIcon = 'heroicon-o-megaphone';
-    protected static ?string $navigationGroup = '💼 Sales & Marketing';
+    protected static ?string $navigationGroup = 'Sales & Marketing';
     protected static ?int $navigationSort = 1;
 
     public static function canViewAny(): bool

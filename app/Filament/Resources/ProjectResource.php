@@ -17,7 +17,7 @@ class ProjectResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = Project::class;
     protected static ?string $navigationIcon = 'heroicon-o-building-office-2';
-    protected static ?string $navigationGroup = '🏠 Properties';
+    protected static ?string $navigationGroup = 'Properties';
     public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder
     {
         return parent::getEloquentQuery()->withCount(['activeProjectProperties', 'activeMembers', 'buildings']);

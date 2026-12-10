@@ -9,7 +9,7 @@ class CompanySubscriptionOverview extends Page
 {
     protected static ?string $navigationIcon = 'heroicon-o-credit-card';
 
-    protected static ?string $navigationGroup = '🏢 Core';
+    protected static ?string $navigationGroup = 'Core';
 
     protected static ?int $navigationSort = 2;
 

@@ -19,11 +19,11 @@ class ContractTemplateResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-    protected static ?string $navigationGroup = '💼 Sales & Marketing';
+    protected static ?string $navigationGroup = 'Sales & Marketing';
 
     public static function getNavigationGroup(): ?string
     {
-        return __('💼 Sales & Marketing');
+        return __('Sales & Marketing');
     }
     public static function getNavigationLabel(): string
     {

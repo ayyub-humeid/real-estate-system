@@ -23,7 +23,7 @@ class EmployeeResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = Employee::class;
     protected static ?string $navigationIcon = 'heroicon-o-briefcase';
-    protected static ?string $navigationGroup = '👥 People';
+    protected static ?string $navigationGroup = 'People';
     protected static ?int $navigationSort = 2;
     public static function getModelLabel(): string
     {

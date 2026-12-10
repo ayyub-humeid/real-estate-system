@@ -16,7 +16,7 @@ class CrmActivityResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = CrmActivity::class;
     protected static ?string $navigationIcon = 'heroicon-o-clock';
-    public static function getNavigationGroup(): ?string { return '💼 ' . __('crm.navigation.crm'); }
+    public static function getNavigationGroup(): ?string { return '' . __('crm.navigation.crm'); }
     public static function getNavigationLabel(): string { return __('crm.activities.navigation'); }
     public static function getModelLabel(): string { return __('crm.activities.models.activity'); }
     public static function getPluralModelLabel(): string { return __('crm.activities.models.activities'); }

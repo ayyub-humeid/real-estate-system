@@ -27,7 +27,7 @@ class UnitResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = Unit::class;
     protected static ?string $navigationIcon = 'heroicon-o-home';
-    protected static ?string $navigationGroup = '🏠 Properties';
+    protected static ?string $navigationGroup = 'Properties';
     protected static ?int $navigationSort = 2;
 
     public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder

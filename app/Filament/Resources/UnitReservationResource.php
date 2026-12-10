@@ -23,7 +23,7 @@ class UnitReservationResource extends Resource
     protected static ?string $model = UnitReservation::class;
     protected static ?string $navigationIcon = 'heroicon-o-bookmark-square';
     protected static ?int $navigationSort = 6;
-    public static function getNavigationGroup(): ?string { return '💼 '.__('crm.navigation.crm'); }
+    public static function getNavigationGroup(): ?string { return ''.__('crm.navigation.crm'); }
     public static function getNavigationLabel(): string { return __('reservations.navigation'); }
     public static function getModelLabel(): string { return __('reservations.models.reservation'); }
     public static function getPluralModelLabel(): string { return __('reservations.models.reservations'); }

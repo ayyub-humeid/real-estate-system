@@ -16,7 +16,7 @@ class CrmPipelineResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = CrmPipeline::class;
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    protected static ?string $navigationGroup = '💼 CRM';
+    protected static ?string $navigationGroup = 'CRM';
 
     public static function getNavigationLabel(): string
     {
@@ -25,7 +25,7 @@ class CrmPipelineResource extends Resource
 
     public static function getNavigationGroup(): ?string
     {
-        return '💼 ' . __('crm.navigation.crm');
+        return '' . __('crm.navigation.crm');
     }
 
     public static function getModelLabel(): string

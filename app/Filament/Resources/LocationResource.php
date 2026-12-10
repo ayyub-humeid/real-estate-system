@@ -16,7 +16,7 @@ class LocationResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = Location::class;
     protected static ?string $navigationIcon = 'heroicon-o-map-pin';
-    protected static ?string $navigationGroup = '🏢 Core';
+    protected static ?string $navigationGroup = 'Core';
     protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form

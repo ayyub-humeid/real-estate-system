@@ -24,7 +24,7 @@ class CrmOfferResource extends Resource
     protected static ?int $navigationSort = 5;
     public static function getNavigationGroup(): ?string
     {
-        return '💼 ' . __('crm.navigation.crm');
+        return '' . __('crm.navigation.crm');
     }
     public static function getNavigationLabel(): string
     {

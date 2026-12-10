@@ -20,7 +20,7 @@ class SubscriptionResource extends Resource
     protected static ?string $model = Subscription::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-calendar-days';
-    protected static ?string $navigationGroup = '🏢 Core';
+    protected static ?string $navigationGroup = 'Core';
     protected static ?int $navigationSort = 4;
 
     public static function shouldRegisterNavigation(): bool

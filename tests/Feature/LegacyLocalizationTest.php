@@ -16,7 +16,7 @@ class LegacyLocalizationTest extends TestCase
         app()->setLocale('ar');
 
         $this->assertSame('العقارات', PropertyResource::getNavigationLabel());
-        $this->assertSame('🏠 العقارات', PropertyResource::getNavigationGroup());
+        $this->assertSame('العقارات', PropertyResource::getNavigationGroup());
         $this->assertSame('الوحدات', UnitResource::getPluralModelLabel());
         $this->assertSame('جاهزة', UnitStatus::Ready->getLabel());
         $this->assertSame('شقة', UnitType::Apartment->getLabel());
@@ -28,7 +28,7 @@ class LegacyLocalizationTest extends TestCase
         app()->setLocale('en');
 
         $this->assertSame('Properties', PropertyResource::getNavigationLabel());
-        $this->assertSame('🏠 Properties', PropertyResource::getNavigationGroup());
+        $this->assertSame('Properties', PropertyResource::getNavigationGroup());
         $this->assertSame('Ready', UnitStatus::Ready->getLabel());
         $this->assertSame('Apartment', UnitType::Apartment->getLabel());
         $this->assertSame('Published', ListingStatus::Published->getLabel());

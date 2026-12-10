@@ -19,7 +19,7 @@ class MaintenanceRequestResource extends Resource
     protected static ?string $model = MaintenanceRequest::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-wrench-screwdriver';
-    protected static ?string $navigationGroup = '💼 Operations';
+    protected static ?string $navigationGroup = 'Operations';
     protected static ?int $navigationSort = 3;
 
     public static function getNavigationLabel(): string

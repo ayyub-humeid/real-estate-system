@@ -18,7 +18,7 @@ class CompanySettingResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = CompanySetting::class;
     protected static ?string $navigationIcon = 'heroicon-o-cog-6-tooth';
-    protected static ?string $navigationGroup = '🏢 Core';
+    protected static ?string $navigationGroup = 'Core';
     protected static ?int $navigationSort = 10;
     protected static ?string $navigationLabel = 'Company Settings';
 

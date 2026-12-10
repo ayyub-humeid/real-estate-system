@@ -24,7 +24,7 @@ class ExpenseResource extends Resource
     use \App\Filament\Resources\Concerns\UsesLocalizedResourceLabels;
     protected static ?string $model = Expense::class;
     protected static ?string $navigationIcon = 'heroicon-o-currency-dollar';
-    protected static ?string $navigationGroup = '💼 Operations';
+    protected static ?string $navigationGroup = 'Operations';
     protected static ?int $navigationSort = 5;
 
     public static function getModelLabel(): string
