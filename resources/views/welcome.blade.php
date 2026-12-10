@@ -7,7 +7,7 @@
     <title>EstateHub — Central Backend & Agency Management Portal</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('qawamix-favicon.svg') }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
 
     <!-- Typography: Inter -->

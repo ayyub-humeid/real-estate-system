@@ -38,9 +38,9 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->defaultThemeMode(ThemeMode::Dark)
             ->font('Inter')
-            ->brandName('Madar')
+            ->brandName(fn (): string => __('auth_login.brand'))
             ->brandLogo(fn () => view('filament.admin-brand'))
-            ->favicon(asset('favicon.ico') . '?v=2')
+            ->favicon(asset('qawamix-favicon.svg'))
             ->databaseNotifications()
             ->userMenuItems([
                 MenuItem::make()

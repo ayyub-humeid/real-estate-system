@@ -159,15 +159,15 @@ class ContractPlaceholders
         $locale = self::languageOf($body);
 
         return $this->withLocale($locale, function () use ($locale): array {
-            $company = __('Madar Real Estate Development');
+            $company = __('QAWAMIX Real Estate Development');
             $customer = __('Ahmed Khalil');
             $plain = [
                 'contract_number' => 'CON-2026-000001',
                 'contract_type' => ContractType::Sale->getLabel(),
                 'company_name' => $company,
-                'property_name' => __('Madar Residence'),
+                'property_name' => __('QAWAMIX Residence'),
                 'unit_number' => 'A-204',
-                'project_name' => __('Madar Residence Project'),
+                'project_name' => __('QAWAMIX Residence Project'),
                 'start_date' => today()->format('Y-m-d'),
                 'end_date' => today()->addYear()->subDay()->format('Y-m-d'),
                 'delivery_date' => today()->addMonths(6)->format('Y-m-d'),
