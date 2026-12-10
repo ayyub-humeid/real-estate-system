@@ -129,8 +129,12 @@ class SubscriptionResource extends Resource
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('ends_at')
                     ->label(__('Ends At'))
-                    ->dateTime()
+                    ->date('d/m/Y')
                     ->sortable()
+                    ->description(fn (Subscription $record): string => __('subscriptions.states.'.$record->accessState()))
+                    ->color(fn (Subscription $record): string => match ($record->accessState()) {
+                        'grace' => 'warning', 'expired', 'canceled' => 'danger', default => 'gray',
+                    })
                     ->toggleable(),
                 Tables\Columns\TextColumn::make('trial_ends_at')
                     ->label(__('Trial Ends At'))
@@ -166,41 +170,7 @@ class SubscriptionResource extends Resource
                     ]),
             ])
             ->actions([
-                Tables\Actions\Action::make('renew_month')
-                    ->label(__('+ 30 days'))
-                    ->icon('heroicon-o-arrow-path')
-                    ->color('success')
-                    ->requiresConfirmation()
-                    ->modalHeading(__('Renew subscription for 30 days?'))
-                    ->modalDescription(fn (Subscription $record): string =>
-                        __('Company: :company — Plan: :plan', [
-                            'company' => $record->company?->name,
-                            'plan'    => $record->plan?->name,
-                        ])
-                    )
-                    ->action(function (Subscription $record): void {
-                        $base = $record->ends_at?->isFuture() ? $record->ends_at : now();
-                        $record->update(['ends_at' => $base->addDays(30), 'status' => 'active']);
-                        Notification::make()->success()->title(__('Renewed for 30 days.'))->send();
-                    }),
-
-                Tables\Actions\Action::make('renew_year')
-                    ->label(__('+ 1 year'))
-                    ->icon('heroicon-o-arrow-path')
-                    ->color('info')
-                    ->requiresConfirmation()
-                    ->modalHeading(__('Renew subscription for 1 year?'))
-                    ->modalDescription(fn (Subscription $record): string =>
-                        __('Company: :company — Plan: :plan', [
-                            'company' => $record->company?->name,
-                            'plan'    => $record->plan?->name,
-                        ])
-                    )
-                    ->action(function (Subscription $record): void {
-                        $base = $record->ends_at?->isFuture() ? $record->ends_at : now();
-                        $record->update(['ends_at' => $base->addYear(), 'status' => 'active']);
-                        Notification::make()->success()->title(__('Renewed for 1 year.'))->send();
-                    }),
+                \App\Filament\Support\RecordSubscriptionPaymentAction::configure(Tables\Actions\Action::make('record_payment')),
 
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
@@ -216,7 +186,7 @@ class SubscriptionResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            RelationManagers\PaymentsRelationManager::class,
         ];
     }
 

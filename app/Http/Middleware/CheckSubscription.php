@@ -28,7 +28,7 @@ class CheckSubscription
         }
 
         // 3. Check Account Status and Subscription
-        if (! $company->is_active || ! $company->hasActiveSubscription()) {
+        if (! $company->is_active || ! $company->hasSubscriptionAccess()) {
             return response()->view('errors.subscription-required', [
                 'message' => $company->is_active 
                     ? __('Your subscription has expired or is inactive. Please upgrade your plan to continue.')

@@ -13,6 +13,7 @@ Schedule::command('reservations:expire-due')->everyFiveMinutes()->withoutOverlap
 Schedule::command('reservations:notify-expiring')->dailyAt('08:00')->withoutOverlapping();
 Schedule::command('contract-finance:send-installment-reminders')->daily()->withoutOverlapping();
 Schedule::command('contracts:notify-overdue-leases')->daily()->withoutOverlapping();
+Schedule::command('subscriptions:sync')->dailyAt('07:00')->withoutOverlapping();
 
 // Daily database and application file backups to S3/R2
 Schedule::command('backup:run')->dailyAt('02:00')->withoutOverlapping();

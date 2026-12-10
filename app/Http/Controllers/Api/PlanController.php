@@ -12,6 +12,8 @@ class PlanController extends Controller
     public function index()
     {
         $plans = Plan::whereRaw('is_active = true')
+            ->orderBy('sort_order')
+            ->orderBy('price')
             ->get();
         return PlanResource::collection($plans);
     }

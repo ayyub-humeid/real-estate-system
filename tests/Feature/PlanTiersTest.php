@@ -17,7 +17,8 @@ class PlanTiersTest extends TestCase
     {
         $this->seed(PlanAndSubscriptionSeeder::class);
 
-        $active = Plan::where('is_active', true)->orderBy('price')->get();
+        // The "Custom" plan is contact-us and sits outside the sold tiers.
+        $active = Plan::where('is_active', true)->where('is_custom', false)->orderBy('price')->get();
 
         $this->assertSame(['starter', 'growth', 'unlimited'], $active->pluck('slug')->all());
         $this->assertSame([700.0, 1000.0, 1500.0], $active->map(fn ($p) => (float) $p->price)->all());

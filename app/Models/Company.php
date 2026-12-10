@@ -159,9 +159,16 @@ class Company extends Model
         return $this->subscription && $this->subscription->isActive();
     }
 
+    /** Active, in trial, or in the grace days after the end date. */
+    public function hasSubscriptionAccess(): bool
+    {
+        return $this->subscription && $this->subscription->grantsAccess();
+    }
+
     public function getPlanFeature(string $feature, $default = null)
     {
-        if (!$this->hasActiveSubscription()) {
+        // Limits keep applying during the grace days.
+        if (!$this->hasSubscriptionAccess()) {
             return $default;
         }
 

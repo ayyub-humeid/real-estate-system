@@ -87,4 +87,8 @@ return [
     'listing_price_changed_body' => 'تم تعديل سعر «:title».',
     'listing_status_changed_title' => 'تغيرت حالة الإعلان',
     'listing_status_changed_body' => '«:title» أصبح «:status».',
+    'subscription_expiring_title' => 'ينتهي الاشتراك خلال :days يوم',
+    'subscription_expiring_body' => 'ينتهي اشتراكك في خطة :plan بتاريخ :date. تواصل مع فريق قواميكس للتجديد.',
+    'subscription_in_grace_title' => 'انتهى الاشتراك',
+    'subscription_in_grace_body' => 'انتهى اشتراكك في خطة :plan بتاريخ :date. سيتوقف الوصول في :grace_date ما لم يُجدَّد.',
 ];

@@ -160,7 +160,8 @@ class PlanLimitsEnforcementTest extends TestCase
 
     public function test_an_expired_subscription_shows_the_upgrade_message_instead_of_the_panel(): void
     {
-        [, $user] = $this->companyOnPlan(['max_units' => 5], 'active', now()->subDay());
+        // Past the grace days that follow the end date.
+        [, $user] = $this->companyOnPlan(['max_units' => 5], 'active', now()->subDays(config('subscriptions.grace_days') + 1));
 
         $this->actingAs($this->withPanelRole($user))
             ->withSession(['locale' => 'en'])

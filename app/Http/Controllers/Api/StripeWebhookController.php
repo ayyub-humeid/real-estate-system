@@ -46,33 +46,10 @@ class StripeWebhookController extends Controller
 
         if ($companyId && $planId) {
             $plan = Plan::find($planId);
-            if ($plan) {
-                $startsAt = now();
-                $endsAt = strtolower($plan->billing_cycle) === 'yearly' 
-                    ? now()->addYear() 
-                    : now()->addMonth();
-
-                $subscription = Subscription::updateOrCreate(
-                    ['company_id' => $companyId],
-                    [
-                        'plan_id' => $plan->id,
-                        'status' => 'active',
-                        'starts_at' => $startsAt,
-                        'ends_at' => $endsAt,
-                        'trial_ends_at' => null,
-                        'canceled_at' => null,
-                    ]
+            if ($plan && ctype_digit((string) $companyId)) {
+                app(\App\Services\SubscriptionService::class)->recordStripePayment(
+                    (int) $companyId, $plan, $session->amount_total / 100, strtoupper($session->currency), $session->payment_intent ?? $session->id,
                 );
-
-                SubscriptionPayment::create([
-                    'subscription_id' => $subscription->id,
-                    'amount' => $session->amount_total / 100,
-                    'currency' => strtoupper($session->currency),
-                    'payment_method' => 'stripe_card',
-                    'status' => 'paid',
-                    'transaction_reference' => $session->payment_intent ?? $session->id,
-                    'paid_at' => now(),
-                ]);
             }
         }
     }

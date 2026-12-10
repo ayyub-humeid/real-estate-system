@@ -31,6 +31,9 @@
             <div class="rounded-xl border border-gray-200 p-4 dark:border-gray-700 md:col-span-2">
                 <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('Expiration Date') }}</p>
                 <p class="mt-1 text-base font-semibold text-gray-950 dark:text-white">{{ $overview['expiry_date'] }}</p>
+                @if (filled($overview['contact'] ?? null))
+                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ $overview['contact'] }}</p>
+                @endif
             </div>
         </div>
     </x-filament::section>

@@ -86,11 +86,21 @@ class PlanResource extends Resource
                                 'monthly' => __('Monthly'),
                                 'yearly' => __('Yearly'),
                             ])
-                            ->default('monthly'),
+                            ->default('yearly'),
+                        Forms\Components\TextInput::make('sort_order')
+                            ->label(__('subscriptions.plan.sort_order'))
+                            ->numeric()->integer()->minValue(0)
+                            ->default(0)
+                            ->required(),
                         Forms\Components\Toggle::make('is_active')
                             ->label(__('Active State'))
-                            ->default(true)
-                            ->columnSpanFull(),
+                            ->default(true),
+                        Forms\Components\Toggle::make('is_recommended')
+                            ->label(__('subscriptions.plan.is_recommended'))
+                            ->helperText(__('subscriptions.plan.is_recommended_help')),
+                        Forms\Components\Toggle::make('is_custom')
+                            ->label(__('subscriptions.plan.is_custom'))
+                            ->helperText(__('subscriptions.plan.is_custom_help')),
                     ])->columns(2),
 
                 Forms\Components\Section::make(__('Features & Limits'))
@@ -182,6 +192,13 @@ class PlanResource extends Resource
                     ->searchable()
                     ->badge()
                     ->formatStateUsing(fn ($state) => $state === 'monthly' ? __('Monthly') : ($state === 'yearly' ? __('Yearly') : __($state))),
+                Tables\Columns\IconColumn::make('is_recommended')
+                    ->label(__('subscriptions.plan.is_recommended'))
+                    ->boolean(),
+                Tables\Columns\IconColumn::make('is_custom')
+                    ->label(__('subscriptions.plan.is_custom'))
+                    ->boolean()
+                    ->toggleable(),
                 Tables\Columns\IconColumn::make('is_active')
                     ->label(__('Active State'))
                     ->boolean(),

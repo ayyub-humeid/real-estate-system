@@ -219,47 +219,7 @@ class CompanyResource extends Resource
                     ->native(false),
             ])
             ->actions([
-                Tables\Actions\Action::make('assign_subscription')
-                    ->label(__('Assign Plan'))
-                    ->icon('heroicon-o-credit-card')
-                    ->color('warning')
-                    ->visible(fn (Company $record): bool => ! $record->subscription?->exists() || $record->subscription?->status === 'expired')
-                    ->form([
-                        Forms\Components\Select::make('plan_id')
-                            ->label(__('Plan'))
-                            ->options(\App\Models\Plan::where('is_active', true)->pluck('name', 'id'))
-                            ->required()
-                            ->searchable(),
-                        Forms\Components\DatePicker::make('starts_at')
-                            ->label(__('Starts At'))
-                            ->default(now())
-                            ->required(),
-                        Forms\Components\DatePicker::make('ends_at')
-                            ->label(__('Ends At'))
-                            ->default(now()->addMonth())
-                            ->required(),
-                        Forms\Components\Select::make('status')
-                            ->label(__('Status'))
-                            ->options([
-                                'active'   => __('Active'),
-                                'trialing' => __('Trialing'),
-                            ])
-                            ->default('active')
-                            ->required(),
-                    ])
-                    ->action(function (Company $record, array $data): void {
-                        \App\Models\Subscription::create([
-                            'company_id' => $record->id,
-                            'plan_id'    => $data['plan_id'],
-                            'status'     => $data['status'],
-                            'starts_at'  => $data['starts_at'],
-                            'ends_at'    => $data['ends_at'],
-                        ]);
-                        \Filament\Notifications\Notification::make()
-                            ->success()
-                            ->title(__('Plan assigned successfully.'))
-                            ->send();
-                    }),
+                \App\Filament\Support\RecordSubscriptionPaymentAction::configure(Tables\Actions\Action::make('record_payment')),
 
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),

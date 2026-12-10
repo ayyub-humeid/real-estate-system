@@ -87,4 +87,8 @@ return [
     'listing_price_changed_body' => 'The price of ":title" was updated.',
     'listing_status_changed_title' => 'Listing status changed',
     'listing_status_changed_body' => '":title" is now ":status".',
+    'subscription_expiring_title' => 'Subscription ends in :days days',
+    'subscription_expiring_body' => 'Your :plan subscription ends on :date. Contact the QAWAMIX team to renew.',
+    'subscription_in_grace_title' => 'Subscription ended',
+    'subscription_in_grace_body' => 'Your :plan subscription ended on :date. Access stops on :grace_date unless it is renewed.',
 ];

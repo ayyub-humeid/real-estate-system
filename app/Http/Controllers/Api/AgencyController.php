@@ -139,6 +139,7 @@ class AgencyController extends Controller
 
             $company = Company::create($companyData);
             $roles = app(CompanyRoleService::class)->provisionDefaults($company);
+            app(\App\Services\SubscriptionService::class)->startTrial($company);
 
             if ($authUser) {
                 // Link existing user to the new company

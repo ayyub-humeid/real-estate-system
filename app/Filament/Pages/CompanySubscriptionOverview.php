@@ -98,10 +98,26 @@ class CompanySubscriptionOverview extends Page
         return [
             'company_name' => $this->company->name,
             'plan_name' => $plan?->name ?? __('No active plan'),
-            'plan_price' => $plan ? '$' . number_format((float) $plan->price, 2) : __('N/A'),
+            'plan_price' => match (true) {
+                ! $plan => __('N/A'),
+                $plan->is_custom => __('subscriptions.overview.custom_price'),
+                default => __('subscriptions.overview.per_year', ['price' => '$'.number_format($plan->yearlyPrice(), 0)]),
+            },
             'plan_limits' => $this->formatLimits($plan?->features),
-            'subscription_status' => $subscription?->status ? __($subscription->status) : __('No subscription'),
-            'expiry_date' => $subscription?->ends_at?->toFormattedDateString() ?? __('N/A'),
+            'subscription_status' => $subscription ? __('subscriptions.states.'.$subscription->accessState()) : __('No subscription'),
+            'expiry_date' => match (true) {
+                ! $subscription?->ends_at => __('N/A'),
+                $subscription->isInGrace() => __('subscriptions.overview.ended_grace', [
+                    'date' => $subscription->ends_at->format('d/m/Y'),
+                    'grace' => $subscription->graceEndsAt()->format('d/m/Y'),
+                ]),
+                $subscription->isActive() => __('subscriptions.overview.ends_in', [
+                    'date' => $subscription->ends_at->format('d/m/Y'),
+                    'days' => $subscription->remaining_days,
+                ]),
+                default => $subscription->ends_at->format('d/m/Y'),
+            },
+            'contact' => __('subscriptions.overview.contact'),
         ];
     }
 

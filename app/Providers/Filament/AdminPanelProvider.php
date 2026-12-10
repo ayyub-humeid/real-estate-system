@@ -91,6 +91,10 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(
                 'panels::body.end',
                 fn() => view('filament.payment-notification-listener'),
+            )
+            ->renderHook(
+                'panels::page.start',
+                fn() => view('filament.subscription-banner'),
             );
     }
 }
