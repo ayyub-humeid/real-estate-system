@@ -130,6 +130,15 @@
         padding: .875rem 1rem !important;
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 4px 14px rgba(0, 0, 0, .14) !important;
     }
+    /* A repeater card is one surface: its field grid must not repaint a second box inside it. */
+    html.dark .fi-modal-window .fi-fo-repeater-item .fi-fo-component-ctn {
+        background-color: transparent !important;
+    }
+    html.dark .fi-modal-window .fi-fo-repeater-item {
+        background: #232328 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+    }
     html.dark .fi-modal-window .fi-in-entry-wrp-label {
         color: #a8b4c7 !important;
         font-weight: 700 !important;

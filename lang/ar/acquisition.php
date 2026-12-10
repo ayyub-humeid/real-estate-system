@@ -13,6 +13,12 @@ return [
         'seed_budget' => 'إنشاء ميزانية أولية',
         'seed_budget_help' => 'إنشاء بند ميزانية "تكلفة الأرض" بقيمة الشراء المتفق عليها',
     ],
+    'categories' => [
+        'legal' => 'قانوني',
+        'technical' => 'فني',
+        'financial' => 'مالي',
+        'environmental' => 'بيئي',
+    ],
     'project_types' => [
         'residential' => 'سكني',
         'commercial' => 'تجاري',

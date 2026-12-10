@@ -46,7 +46,7 @@ class AcquisitionArabicScreensTest extends TestCase
         $partyRow = $acquisition->acquisitionParties()->create(['company_id' => $company->id, 'party_id' => $party->id, 'role' => 'seller', 'share_percentage' => 80]);
         $propertyRow = $acquisition->acquisitionProperties()->create(['company_id' => $company->id, 'property_id' => $property->id]);
         $case = $acquisition->dueDiligenceCases()->create(['company_id' => $company->id, 'opened_by' => $user->id, 'opened_at' => now()]);
-        $case->items()->create(['company_id' => $company->id, 'title' => 'سند', 'status' => 'pending', 'is_required' => true]);
+        $case->items()->create(['company_id' => $company->id, 'title' => 'سند', 'category' => 'legal', 'status' => 'pending', 'is_required' => true]);
 
         $found = [];
         $check = function (string $screen, string $html) use (&$found, $acquisition): void {
@@ -88,5 +88,9 @@ class AcquisitionArabicScreensTest extends TestCase
         }
 
         $this->assertSame([], array_keys($found));
+
+        // The category is shown in Arabic but saved under its stored key.
+        Livewire::test(Cases::class, $context)->callTableAction('edit', $case)->assertHasNoTableActionErrors();
+        $this->assertSame('legal', $case->items()->sole()->category);
     }
 }

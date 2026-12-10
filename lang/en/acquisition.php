@@ -13,6 +13,12 @@ return [
         'seed_budget' => 'Create Initial Budget',
         'seed_budget_help' => 'Create a "Land Cost" budget line item with the agreed purchase value',
     ],
+    'categories' => [
+        'legal' => 'Legal',
+        'technical' => 'Technical',
+        'financial' => 'Financial',
+        'environmental' => 'Environmental',
+    ],
     'project_types' => [
         'residential' => 'Residential',
         'commercial' => 'Commercial',

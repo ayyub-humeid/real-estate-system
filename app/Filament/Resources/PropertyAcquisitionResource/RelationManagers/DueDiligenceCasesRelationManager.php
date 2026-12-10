@@ -56,6 +56,9 @@ class DueDiligenceCasesRelationManager extends RelationManager
             ->label(__('Checklist Items'))
             ->schema($this->checklistItemSchema())
             ->defaultItems(0)
+            ->columns(['default' => 1, 'md' => 12])
+            ->collapsible()
+            ->itemLabel(fn (array $state): ?string => $state['title'] ?? null)
             ->addActionLabel(__('Add checklist item'))
             ->deleteAction(fn (Forms\Components\Actions\Action $action) => $action->visible(
                 fn (array $arguments, Forms\Components\Repeater $component): bool => ! in_array(
@@ -79,6 +82,7 @@ class DueDiligenceCasesRelationManager extends RelationManager
         return [
             Forms\Components\Select::make('property_id')
                 ->label(__('Property'))
+                ->columnSpanFull()
                 ->options(fn (): array => Property::withoutGlobalScopes()
                     ->whereIn('id', $this->getOwnerRecord()->acquisitionProperties()->select('property_id'))
                     ->pluck('name', 'id')
@@ -95,27 +99,58 @@ class DueDiligenceCasesRelationManager extends RelationManager
                         }
                     };
                 }),
-            Forms\Components\Textarea::make('summary')->label(__('Summary')),
+            Forms\Components\Textarea::make('summary')->label(__('Summary'))->rows(2)->autosize()->columnSpanFull(),
             $items,
         ];
     }
 
+    private const CATEGORIES = ['legal', 'technical', 'financial', 'environmental'];
+
+    /** Laid out on a 12-column grid by the caller. */
     private function checklistItemSchema(): array
     {
         return [
-            Forms\Components\TextInput::make('title')->label(__('Title'))->required(),
-            Forms\Components\TextInput::make('category')->label(__('Category')),
-            Forms\Components\Textarea::make('description')->label(__('Description')),
-            Forms\Components\Toggle::make('is_required')->label(__('Required'))->default(true),
+            Forms\Components\TextInput::make('title')
+                ->label(__('Title'))
+                ->required()
+                ->live(onBlur: true)
+                ->columnSpan(['md' => 6]),
+            // Free text: known keys are shown translated and stored as the key.
+            Forms\Components\TextInput::make('category')
+                ->label(__('Category'))
+                ->datalist(array_values($this->categoryLabels()))
+                ->formatStateUsing(fn (?string $state): ?string => $this->categoryLabels()[$state] ?? $state)
+                ->dehydrateStateUsing(fn (?string $state): ?string => array_flip($this->categoryLabels())[$state] ?? $state)
+                ->columnSpan(['md' => 3]),
             Forms\Components\Select::make('status')
                 ->label(__('Status'))
                 ->options(DueDiligenceStatus::itemOptions())
-                ->default(DueDiligenceStatus::Pending->value),
+                ->default(DueDiligenceStatus::Pending->value)
+                ->columnSpan(['md' => 3]),
+            Forms\Components\Textarea::make('description')
+                ->label(__('Description'))
+                ->rows(2)
+                ->autosize()
+                ->columnSpanFull(),
+            Forms\Components\Toggle::make('is_required')
+                ->label(__('Required'))
+                ->default(true)
+                ->inline()
+                ->columnSpan(['md' => 9]),
             Forms\Components\TextInput::make('sort_order')
                 ->label(__('Sort Order'))
                 ->numeric()
-                ->default(0),
+                ->default(0)
+                ->columnSpan(['md' => 3]),
         ];
+    }
+
+    /** @return array<string, string> */
+    private function categoryLabels(): array
+    {
+        return collect(self::CATEGORIES)
+            ->mapWithKeys(fn (string $key): array => [$key => __("acquisition.categories.$key")])
+            ->all();
     }
 
     protected function mutateFormDataBeforeCreate(array $data): array
@@ -165,7 +200,9 @@ class DueDiligenceCasesRelationManager extends RelationManager
                     ->label(__('Add checklist item'))
                     ->visible(fn (): bool => auth()->user()->can('create', DueDiligenceItem::class)
                         && ! $this->acquisitionIsClosed())
-                    ->form($this->checklistItemSchema())
+                    ->form([Forms\Components\Grid::make(['default' => 1, 'md' => 12])->schema($this->checklistItemSchema())])
+                    ->modalWidth('4xl')
+                    ->modalSubmitActionLabel(__('Add checklist item'))
                     ->action(function (DueDiligenceCase $record, array $data) {
                         try {
                             app(PropertyAcquisitionService::class)->createDueDiligenceItem(auth()->user(), $record, $data);
@@ -218,8 +255,8 @@ class DueDiligenceCasesRelationManager extends RelationManager
                             $this->sendUnauthorizedNotification(__('clear due-diligence cases'));
                         }
                     }),
-                Tables\Actions\ViewAction::make(),
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\ViewAction::make()->modalWidth('5xl'),
+                Tables\Actions\EditAction::make()->modalWidth('5xl'),
             ]);
     }
 
