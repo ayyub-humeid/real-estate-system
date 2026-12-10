@@ -33,8 +33,14 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login(\App\Filament\Pages\Auth\Login::class)
             ->colors([
-                'primary' => Color::Blue,
-                'gray' => Color::Slate,
+                // The gold of the QAWAMIX mark (#F6D08A to #B58A41); 600 and up are dark enough for white text.
+                'primary' => [
+                    50 => '252, 248, 239', 100 => '249, 238, 216', 200 => '246, 223, 175', 300 => '246, 208, 138',
+                    400 => '229, 190, 118', 500 => '213, 173, 102', 600 => '138, 101, 39', 700 => '117, 85, 31',
+                    800 => '94, 68, 27', 900 => '77, 56, 24', 950 => '43, 30, 11',
+                ],
+                // Zinc is a true graphite; Slate tinted every dark surface navy.
+                'gray' => Color::Zinc,
             ])
             ->defaultThemeMode(ThemeMode::Dark)
             ->font('Inter')

@@ -39,10 +39,10 @@
         .madar-login[dir='ltr'] .madar-login__utility { right: 1.5rem; left: auto; }
         .madar-login[dir='rtl'] .madar-login__utility { left: 1.5rem; right: auto; }
         .madar-login__language { border: 1px solid rgba(203,213,225,.26); background: rgba(15,23,42,.44); color: #dce7f8; border-radius: 999px; padding: .55rem .95rem; font-size: .8rem; font-weight: 700; cursor: pointer; transition: .2s ease; }
-        .madar-login__language:hover { border-color: #60a5fa; color: #fff; background: rgba(37,99,235,.22); }
+        .madar-login__language:hover { border-color: #E5BE76; color: #fff; background: rgba(181,138,65,.22); }
         .madar-login__mark { width: 3.35rem; height: 3.35rem; overflow: hidden; border: 1px solid rgba(229,183,100,.58); border-radius: 1rem; background: #050505; box-shadow: 0 14px 32px rgba(0,0,0,.32); margin-bottom: 1.25rem; }
         .madar-login__mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
-        .madar-login__eyebrow { color: #60a5fa; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 .75rem; }
+        .madar-login__eyebrow { color: #E5BE76; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 .75rem; }
         .madar-login__heading { color: #f8fafc; font-size: clamp(2rem, 2.7vw, 2.55rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.15; margin: 0; }
         .madar-login__copy { color: #9dadc3; line-height: 1.75; margin: .9rem 0 2.3rem; font-size: .95rem; }
         .madar-login .fi-fo-field-wrp-label, .madar-login .fi-checkbox-label { font-weight: 700; color: #eef4ff; }
@@ -51,7 +51,7 @@
         .madar-login .fi-input, .madar-login .fi-fo-select { border-radius: .8rem; color: #f8fafc !important; background: transparent !important; }
         .madar-login .fi-input::placeholder { color: #64748b !important; }
         .madar-login .fi-input-wrp-icon { color: #93a4bb !important; }
-        .madar-login .fi-btn { border-radius: .85rem; min-height: 3.15rem; font-weight: 800; box-shadow: 0 12px 24px rgba(37,99,235,.25); }
+        .madar-login .fi-btn { border-radius: .85rem; min-height: 3.15rem; font-weight: 800; box-shadow: 0 12px 24px rgba(181,138,65,.25); }
         .madar-login__footer { color: #71829a; font-size: .78rem; margin-top: 2.5rem; }
         .madar-login__visual-side { position: relative; isolation: isolate; display: flex; padding: clamp(2rem, 5vw, 5.25rem); background: #08152a url('{{ asset('madar-login-background.png') }}') center / cover no-repeat; color: #fff; }
         .madar-login__visual-side::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(2,9,23,.62) 0%, rgba(5,17,39,.32) 54%, rgba(8,25,56,.1) 100%); }
@@ -68,7 +68,7 @@
         .madar-login__description { max-width: 31rem; font-size: 1rem; line-height: 1.85; color: rgba(255,255,255,.94); margin: 1.35rem 0 2.2rem; text-shadow: 0 2px 16px rgba(0,0,0,.85); }
         .madar-login__features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: auto; }
         .madar-login__feature { padding: 1rem; min-height: 7.5rem; border-top: 1px solid rgba(255,255,255,.28); border-radius: .8rem; background: linear-gradient(135deg, rgba(2,9,23,.43), rgba(15,23,42,.12)); backdrop-filter: blur(7px); }
-        .madar-login__feature-icon { width: 2rem; height: 2rem; display: grid; place-items: center; margin-bottom: .75rem; border-radius: .6rem; color: #bfdbfe; background: rgba(37,99,235,.28); }
+        .madar-login__feature-icon { width: 2rem; height: 2rem; display: grid; place-items: center; margin-bottom: .75rem; border-radius: .6rem; color: #F6D08A; background: rgba(181,138,65,.28); }
         .madar-login__feature-title { display: block; font-size: .83rem; font-weight: 800; line-height: 1.3; }
         .madar-login__feature-copy { display: block; opacity: .72; font-size: .7rem; line-height: 1.45; margin-top: .3rem; }
         .madar-login[dir='ltr'] .madar-login__form, .madar-login[dir='ltr'] .madar-login__brand { text-align: left; }
@@ -99,7 +99,6 @@
                 <div class="madar-login__mark">
                     <img src="{{ asset('qawamix-mark.svg') }}" alt="{{ __('auth_login.brand') }}">
                 </div>
-                <p class="madar-login__eyebrow">{{ __('auth_login.portal') }}</p>
                 <h1 class="madar-login__heading">{{ __('auth_login.sign_in') }}</h1>
                 <p class="madar-login__copy">{{ __('auth_login.form_intro') }}</p>
 
