@@ -1,0 +1,31 @@
+<?php
+
+return [
+    'action' => 'Quick rent',
+    'heading' => 'Rent unit :unit',
+    'submit' => 'Create lease',
+    'tenant' => 'Tenant',
+    'tenant_name' => 'Full name',
+    'phone' => 'Phone',
+    'national_id' => 'ID number',
+    'rent_amount' => 'Rent per payment',
+    'currency' => 'Currency',
+    'frequency' => 'Paid every',
+    'start_date' => 'Start date',
+    'term_months' => 'Term (months)',
+    'total' => 'Lease total',
+    'total_value' => ':total in :count payments',
+    'template' => 'Contract template',
+    'no_template' => 'No active lease template. Create one under Contract Templates first.',
+    'signed' => 'The paper contract is signed by both sides',
+    'signed_help' => 'On: the lease starts now and the rent schedule is issued. Off: a draft is saved for review and signing.',
+    'done_active' => 'Lease :number is active and the rent schedule is issued.',
+    'done_draft' => 'Draft lease :number saved. Submit it for review when ready.',
+    'failed' => 'The unit was not rented',
+    'unauthorized' => 'You do not have permission for one of the contract steps.',
+    'blocked' => [
+        'contract' => 'It already has an active :type contract (:number). See History.',
+        'reservation' => 'It is held by an active reservation (:number). See History.',
+        'not_ready' => 'The unit status is ":status". Only a ready unit can be rented.',
+    ],
+];

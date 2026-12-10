@@ -354,6 +354,8 @@ class UnitResource extends Resource
             ])
             ->actions([
                 Tables\Actions\ViewAction::make(),
+                \App\Filament\Support\QuickRentAction::configure(Action::make('quickRent')),
+                \App\Filament\Support\UnitHistoryAction::configure(Action::make('history')),
                 Action::make('notes')
                     ->label(__('unit.notes.label'))
                     ->icon(fn (Unit $record): string => filled($record->notes) ? 'heroicon-s-chat-bubble-left-ellipsis' : 'heroicon-o-chat-bubble-left')

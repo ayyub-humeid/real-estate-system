@@ -145,6 +145,8 @@ class ViewUnit extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
+            \App\Filament\Support\QuickRentAction::configure(Actions\Action::make('quickRent')),
+            \App\Filament\Support\UnitHistoryAction::configure(Actions\Action::make('history')),
             Actions\EditAction::make(),
         ];
     }
