@@ -34,4 +34,13 @@ class LoginPresentationTest extends TestCase
             ->assertSee('كل قرار عقاري، في مكان واحد واضح.')
             ->assertSee('dir="rtl"', false);
     }
+
+    public function test_favicon_follows_the_https_scheme_forced_after_boot(): void
+    {
+        \Illuminate\Support\Facades\URL::forceScheme('https');
+
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertSee('rel="icon" href="https://', false);
+    }
 }

@@ -40,7 +40,7 @@ class AdminPanelProvider extends PanelProvider
             ->font('Inter')
             ->brandName(fn (): string => __('auth_login.brand'))
             ->brandLogo(fn () => view('filament.admin-brand'))
-            ->favicon(asset('qawamix-favicon.svg'))
+            ->favicon(fn (): string => asset('qawamix-favicon.svg'))
             ->databaseNotifications()
             ->userMenuItems([
                 MenuItem::make()
