@@ -1064,6 +1064,11 @@ class DemoRealEstateCompanySeeder extends Seeder
             ['company_id' => $company->id, 'contract_version_id' => $version1->id, 'from_status' => 'approved', 'to_status' => 'active', 'actor_id' => $adminUser->id, 'changed_at' => now()->subDays(2), 'reason' => 'اكتمال التوقيعات وتفعيل العقد رسمياً']
         );
 
+        // Seeding writes the active contract directly, so apply what activation would:
+        // the unit is sold and the reservation it came from is converted.
+        $unit301->update(['status' => UnitStatus::Sold->value]);
+        $reservationNouf->forceFill(['status' => ReservationStatus::Converted])->save();
+
         // 18. Contract 2: Under Review / Submitted (عقد قيد الاعتماد والمراجعة)
         $contract2 = Contract::updateOrCreate(
             ['company_id' => $company->id, 'contract_number' => 'CNT-2026-OFK-002'],
