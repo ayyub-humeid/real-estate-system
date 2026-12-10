@@ -19,11 +19,11 @@ class PlanTiersTest extends TestCase
 
         $active = Plan::where('is_active', true)->orderBy('price')->get();
 
-        $this->assertSame(['starter', 'growth', 'business'], $active->pluck('slug')->all());
-        $this->assertSame([99.0, 249.0, 599.0], $active->map(fn ($p) => (float) $p->price)->all());
-        $this->assertTrue($active->every(fn ($p) => $p->annual_price !== null && $p->annual_price < $p->price * 12));
+        $this->assertSame(['starter', 'growth', 'unlimited'], $active->pluck('slug')->all());
+        $this->assertSame([700.0, 1000.0, 1500.0], $active->map(fn ($p) => (float) $p->price)->all());
+        $this->assertTrue($active->every(fn ($p) => $p->billing_cycle === 'yearly' && (float) $p->annual_price === (float) $p->price));
         $this->assertTrue($active->every(fn ($p) => $p->trial_days === 30));
-        $this->assertSame([2, 10, null], $active->map(fn ($p) => $p->features['max_projects'])->all());
+        $this->assertSame([2, 20, null], $active->map(fn ($p) => $p->features['max_projects'])->all());
     }
 
     public function test_every_plan_includes_the_core_modules(): void
@@ -39,14 +39,14 @@ class PlanTiersTest extends TestCase
         }
     }
 
-    public function test_business_has_no_property_or_unit_limit_and_starter_does(): void
+    public function test_unlimited_has_no_property_or_unit_limit_and_starter_does(): void
     {
         $this->seed(PlanAndSubscriptionSeeder::class);
 
-        $business = Company::create(['name' => 'Big Co', 'email' => 'big@example.test']);
+        $unlimited = Company::create(['name' => 'Big Co', 'email' => 'big@example.test']);
         $starter = Company::create(['name' => 'Small Co', 'email' => 'small@example.test']);
 
-        foreach ([[$business, 'business'], [$starter, 'starter']] as [$company, $slug]) {
+        foreach ([[$unlimited, 'unlimited'], [$starter, 'starter']] as [$company, $slug]) {
             Subscription::create([
                 'company_id' => $company->id,
                 'plan_id' => Plan::where('slug', $slug)->value('id'),
@@ -56,8 +56,9 @@ class PlanTiersTest extends TestCase
             ]);
         }
 
-        $this->assertNull($business->fresh()->getPlanFeature('max_units'));
+        $this->assertNull($unlimited->fresh()->getPlanFeature('max_units'));
         $this->assertSame(50, $starter->fresh()->getPlanFeature('max_units'));
         $this->assertSame(2, $starter->fresh()->getPlanFeature('max_projects'));
+        $this->assertTrue($starter->fresh()->hasFeature('export_data'));
     }
 }
