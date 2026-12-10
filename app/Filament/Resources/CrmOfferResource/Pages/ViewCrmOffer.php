@@ -190,8 +190,11 @@ class ViewCrmOffer extends ViewRecord
             ->requiresConfirmation()
             ->modalHeading(__('sales.offer_actions.ask_approval'))
             ->modalDescription(fn (): string => __('sales.offer_actions.ask_approval_description', ['amount' => $this->amountLabel(true)]))
+            // Hide from anyone who can approve the offer themselves — asking yourself for approval is noise.
             ->visible(fn (): bool => $this->isOpen() && $this->sent() !== null
-                && ! $this->hasPendingApproval() && ! $this->hasApproval() && auth()->user()->can('requestApproval', $this->sent()))
+                && ! $this->hasPendingApproval() && ! $this->hasApproval()
+                && auth()->user()->can('requestApproval', $this->sent())
+                && ! auth()->user()->can('approveRevision', $this->sent()))
             ->action(fn () => $this->run(__('sales.offer_actions.ask_approval_done'), fn () => app(OfferNegotiationService::class)->requestApproval(auth()->user(), $this->sent())));
     }
 

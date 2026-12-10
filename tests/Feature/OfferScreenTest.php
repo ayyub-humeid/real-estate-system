@@ -66,7 +66,8 @@ class OfferScreenTest extends TestCase
         $this->page($offer)
             ->callAction('send_new_price', ['amount' => 240000, 'currency' => 'USD'])
             ->assertHasNoActionErrors()
-            ->assertActionVisible('accept_offer')->assertActionVisible('customer_counter')->assertActionVisible('ask_approval')->assertActionVisible('send_new_price')
+            // ask_approval is hidden here because this actor can approve the offer themselves.
+            ->assertActionVisible('accept_offer')->assertActionVisible('customer_counter')->assertActionHidden('ask_approval')->assertActionVisible('send_new_price')
             ->assertSee(__('sales.offer_next.waiting_customer', ['amount' => '240,000 USD']));
 
         $this->assertSame(OfferStatus::Negotiating, $offer->fresh()->status);
@@ -94,9 +95,12 @@ class OfferScreenTest extends TestCase
     }
     public function test_customer_counter_then_manager_approval_then_acceptance(): void
     {
-        $actor = $this->actor($this->company());
-        $this->actingAs($actor);
-        $offer = $this->offer($actor, ['amount' => 240000, 'currency' => 'USD', 'send_now' => true]);
+        $company = $this->company();
+        // A seller can request approval but not grant it; a manager grants it. Asking yourself is noise.
+        $seller = $this->actor($company, array_diff(self::PERMISSIONS, ['approve_offer_revision', 'reject_offer_revision']));
+        $manager = $this->actor($company);
+        $this->actingAs($seller);
+        $offer = $this->offer($seller, ['amount' => 240000, 'currency' => 'USD', 'send_now' => true]);
 
         $this->page($offer)
             ->callAction('customer_counter', ['amount' => 225000, 'currency' => 'USD'])
@@ -111,7 +115,7 @@ class OfferScreenTest extends TestCase
             ->assertSee(__('sales.offer_next.waiting_approval', ['amount' => '225,000 USD']));
 
         $approval = CrmOfferApproval::withoutGlobalScopes()->firstOrFail();
-        app(OfferNegotiationService::class)->decideApproval($actor, $approval, true, 'OK');
+        app(OfferNegotiationService::class)->decideApproval($manager, $approval, true, 'OK');
 
         $this->page($offer)->assertActionEnabled('accept_offer')->callAction('accept_offer')->assertHasNoActionErrors()
             ->assertActionHidden('accept_offer')->assertActionHidden('customer_counter')->assertActionVisible('convert_to_reservation')
