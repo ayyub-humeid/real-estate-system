@@ -10,6 +10,7 @@ enum DueDiligenceStatus: string implements HasLabel, HasColor
 {
     use HasTranslatedLabel;
 
+    case Open = 'open';
     case Pending = 'pending';
     case Passed = 'passed';
     case Failed = 'failed';
@@ -20,7 +21,7 @@ enum DueDiligenceStatus: string implements HasLabel, HasColor
     public function getColor(): string|array|null
     {
         return match ($this) {
-            self::Pending => 'gray',
+            self::Open, self::Pending => 'gray',
             self::Passed, self::Cleared => 'success',
             self::Failed => 'danger',
             self::Waived => 'info',

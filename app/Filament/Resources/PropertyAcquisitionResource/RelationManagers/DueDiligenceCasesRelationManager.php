@@ -20,6 +20,16 @@ class DueDiligenceCasesRelationManager extends RelationManager
 {
     protected static string $relationship = 'dueDiligenceCases';
 
+    protected static function getModelLabel(): ?string
+    {
+        return __('Due Diligence Case');
+    }
+
+    protected static function getPluralModelLabel(): ?string
+    {
+        return __('Due Diligence Cases');
+    }
+
     public static function getTitle(\Illuminate\Database\Eloquent\Model $ownerRecord, string $pageClass): string
     {
         return __('Due Diligence Cases');

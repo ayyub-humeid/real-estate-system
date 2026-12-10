@@ -29,6 +29,7 @@ return [
         'other' => 'Other',
     ],
     'due_diligence_status' => [
+        'open' => 'Open',
         'pending' => 'Pending',
         'passed' => 'Passed',
         'failed' => 'Failed',

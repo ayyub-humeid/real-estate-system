@@ -18,6 +18,16 @@ class AcquisitionPropertiesRelationManager extends RelationManager
 {
     protected static string $relationship = 'acquisitionProperties';
 
+    protected static function getModelLabel(): ?string
+    {
+        return __('Acquisition Property');
+    }
+
+    protected static function getPluralModelLabel(): ?string
+    {
+        return __('Properties');
+    }
+
     public static function getTitle(\Illuminate\Database\Eloquent\Model $ownerRecord, string $pageClass): string
     {
         return __('Properties');

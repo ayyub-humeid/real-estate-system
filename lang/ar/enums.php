@@ -29,6 +29,7 @@ return [
         'other' => 'أخرى',
     ],
     'due_diligence_status' => [
+        'open' => 'مفتوحة',
         'pending' => 'قيد الانتظار',
         'passed' => 'مجتاز',
         'failed' => 'فاشل',

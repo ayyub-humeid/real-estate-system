@@ -20,6 +20,16 @@ class AcquisitionPartiesRelationManager extends RelationManager
 {
     protected static string $relationship = 'acquisitionParties';
 
+    protected static function getModelLabel(): ?string
+    {
+        return __('Acquisition Party');
+    }
+
+    protected static function getPluralModelLabel(): ?string
+    {
+        return __('Parties');
+    }
+
     public static function getTitle(\Illuminate\Database\Eloquent\Model $ownerRecord, string $pageClass): string
     {
         return __('Parties');
