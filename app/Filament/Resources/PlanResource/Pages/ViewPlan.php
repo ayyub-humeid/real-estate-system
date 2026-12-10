@@ -42,6 +42,14 @@ class ViewPlan extends ViewRecord
                             ->label(__('Billing Cycle'))
                             ->badge()
                             ->formatStateUsing(fn ($state) => $state === 'monthly' ? __('Monthly') : ($state === 'yearly' ? __('Yearly') : __($state))),
+                        Infolists\Components\TextEntry::make('trial_days')
+                            ->label(__('Free Trial (days)')),
+                        Infolists\Components\IconEntry::make('is_recommended')
+                            ->boolean()
+                            ->label(__('subscriptions.plan.is_recommended')),
+                        Infolists\Components\IconEntry::make('is_custom')
+                            ->boolean()
+                            ->label(__('subscriptions.plan.is_custom')),
                         Infolists\Components\IconEntry::make('is_active')
                             ->boolean()
                             ->label(__('Active State')),
@@ -55,6 +63,11 @@ class ViewPlan extends ViewRecord
                 Infolists\Components\Section::make(__('Resource Limits'))
                     ->description(__('Maximum resource limits defined for this plan. Empty means Unlimited.'))
                     ->schema([
+                        Infolists\Components\TextEntry::make('features.max_projects')
+                            ->label(__('Max Active Projects'))
+                            ->default(__('Unlimited'))
+                            ->badge()
+                            ->color('info'),
                         Infolists\Components\TextEntry::make('features.max_properties')
                             ->label(__('Max Properties'))
                             ->default(__('Unlimited'))
@@ -75,7 +88,7 @@ class ViewPlan extends ViewRecord
                             ->default(__('Unlimited'))
                             ->badge()
                             ->color('info'),
-                    ])->columns(4),
+                    ])->columns(5),
 
                 Infolists\Components\Section::make(__('Feature Access'))
                     ->description(__('Modules and capabilities enabled for this plan'))
@@ -89,8 +102,11 @@ class ViewPlan extends ViewRecord
                         Infolists\Components\IconEntry::make('features.expense_tracking')
                             ->label(__('Expense Tracking'))
                             ->boolean(),
-                        Infolists\Components\IconEntry::make('features.document_management')
-                            ->label(__('Document Management'))
+                        Infolists\Components\IconEntry::make('features.construction_tracking')
+                            ->label(__('Construction Tracking'))
+                            ->boolean(),
+                        Infolists\Components\IconEntry::make('features.due_diligence')
+                            ->label(__('Due Diligence & Acquisition'))
                             ->boolean(),
                         Infolists\Components\IconEntry::make('features.advanced_reports')
                             ->label(__('Analytics & Reports'))
