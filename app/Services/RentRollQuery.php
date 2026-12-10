@@ -73,7 +73,26 @@ class RentRollQuery
                 'rent_frequency' => $this->fromLatestVersion('rent_frequency', $signed),
                 'contract_currency' => $this->fromLatestVersion('currency', $signed),
                 'term_end_date' => $this->fromLatestVersion('end_date', $signed),
-                'tenant_name' => $this->tenantName(),
+                'tenant_name' => $this->partyName(['tenant']),
+            ]);
+    }
+
+    /** Every active contract, sale or rental, with its value and what is still owed on it. */
+    public function receivables(): Builder
+    {
+        $signed = [ContractVersionStatus::Signed->value, ContractVersionStatus::Approved->value];
+
+        return Contract::query()
+            ->where('contracts.status', ContractStatus::Active->value)
+            ->with(['unit:id,unit_number,property_id', 'unit.property:id,name'])
+            ->leftJoinSub($this->contractBalances(today()->toDateString(), $this->overdueBefore()->toDateString()), 'roll', 'roll.contract_id', '=', 'contracts.id')
+            ->select('contracts.*')
+            ->selectRaw('COALESCE(roll.total_amount, 0) as total_amount')
+            ->selectRaw('COALESCE(roll.outstanding_amount, 0) as outstanding_amount')
+            ->selectRaw('COALESCE(roll.overdue_amount, 0) as overdue_amount')
+            ->addSelect([
+                'contract_currency' => $this->fromLatestVersion('currency', $signed),
+                'customer_name' => $this->partyName(['tenant', 'buyer']),
             ]);
     }
 
@@ -88,7 +107,8 @@ class RentRollQuery
             ->selectRaw('SUM(CASE WHEN balance.outstanding > 0 AND balance.due_date < ? THEN balance.outstanding ELSE 0 END) as overdue_amount', [$overdueBefore])
             ->selectRaw('MIN(CASE WHEN balance.outstanding > 0 AND balance.due_date >= ? THEN balance.due_date END) as next_due_date', [$today])
             ->selectRaw('MIN(CASE WHEN balance.outstanding > 0 AND balance.due_date < ? THEN balance.due_date END) as oldest_overdue_date', [$overdueBefore])
-            ->selectRaw('COUNT(*) as installment_count');
+            ->selectRaw('COUNT(*) as installment_count')
+            ->selectRaw('SUM(balance.amount) as total_amount');
     }
 
     /** One row per payable installment with the balance still outstanding on it. */
@@ -103,7 +123,7 @@ class RentRollQuery
             ->whereIn('cps.status', [ContractPaymentScheduleStatus::Issued->value, ContractPaymentScheduleStatus::Superseded->value])
             ->where('ci.status', 'scheduled')
             ->groupBy('cps.contract_id', 'ci.id', 'ci.due_date', 'ci.amount')
-            ->select('cps.contract_id', 'ci.due_date')
+            ->select('cps.contract_id', 'ci.due_date', 'ci.amount')
             // A refund is an outgoing payment, so it puts the balance back.
             ->selectRaw('ci.amount - COALESCE(SUM(CASE WHEN p.id IS NULL THEN 0 WHEN p.direction = ? THEN cpa.allocated_amount ELSE -cpa.allocated_amount END), 0) as outstanding', ['incoming']);
 
@@ -125,14 +145,14 @@ class RentRollQuery
             ->limit(1);
     }
 
-    private function tenantName(): \Illuminate\Database\Query\Builder
+    private function partyName(array $roles): \Illuminate\Database\Query\Builder
     {
         return DB::table('parties')
             ->select('parties.name')
             ->join('contract_parties as cp', 'cp.party_id', '=', 'parties.id')
             ->join('contract_versions as cv', 'cv.id', '=', 'cp.contract_version_id')
             ->whereColumn('cv.contract_id', 'contracts.id')
-            ->where('cp.role', 'tenant')
+            ->whereIn('cp.role', $roles)
             ->orderByDesc('cv.version_number')
             ->limit(1);
     }

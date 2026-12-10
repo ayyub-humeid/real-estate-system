@@ -29,6 +29,11 @@ class FinancialReport extends Page implements HasForms
         return __('Financial Report');
     }
 
+    public static function getNavigationGroup(): ?string
+    {
+        return __('reports.group');
+    }
+
     public function getTitle(): string
     {
         return __('Financial Report');
