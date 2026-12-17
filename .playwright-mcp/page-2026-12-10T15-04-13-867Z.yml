@@ -1,0 +1,269 @@
+- generic [active] [ref=f15e1]:
+  - generic [ref=f15e2]:
+    - generic [ref=f15e3]:
+      - navigation [ref=f15e5]:
+        - button "قائمة المستخدم" [ref=f15e9] [cursor=pointer]:
+          - img "صورة شخصية لـ Super Admin" [ref=f15e10]
+      - main [ref=f15e11]:
+        - generic [ref=f15e12]:
+          - generic [ref=f15e13]:
+            - heading "لوحة التحكم" [level=1] [ref=f15e16]
+            - generic [ref=f15e19]:
+              - generic [ref=f15e24]:
+                - img "صورة شخصية لـ Super Admin" [ref=f15e25]
+                - generic [ref=f15e26]:
+                  - heading "مرحباً" [level=2] [ref=f15e27]
+                  - paragraph [ref=f15e28]: Super Admin
+                - button "تسجيل الخروج" [ref=f15e30] [cursor=pointer]
+              - generic [ref=f15e35]:
+                - heading "نظرة عامة تشغيلية" [level=3] [ref=f15e37]
+                - generic [ref=f15e38]:
+                  - generic [ref=f15e40]:
+                    - generic [ref=f15e41]: المشاريع النشطة
+                    - generic [ref=f15e43]: "3"
+                    - generic [ref=f15e44]: مشاريع في مرحلة التخطيط أو التنفيذ
+                  - generic [ref=f15e51]:
+                    - generic [ref=f15e52]: العقارات
+                    - generic [ref=f15e54]: "8"
+                    - generic [ref=f15e55]: العقارات المُدارة في شركتك
+                  - generic [ref=f15e60]:
+                    - generic [ref=f15e61]: العقود النشطة
+                    - generic [ref=f15e63]: "3"
+                    - generic [ref=f15e64]: عقود مفعّلة — المسودات مستبعدة
+                  - generic [ref=f15e69]:
+                    - generic [ref=f15e70]: عقود الإيجار النشطة
+                    - generic [ref=f15e72]: "1"
+                    - generic [ref=f15e73]: عقود الإيجار السارية حالياً
+                  - generic [ref=f15e78]:
+                    - generic [ref=f15e79]: طلبات الصيانة المعلّقة
+                    - generic [ref=f15e81]: "2"
+                    - generic [ref=f15e82]: طلبات جديدة أو قيد التنفيذ
+                  - generic [ref=f15e88]:
+                    - generic [ref=f15e89]: الفرص المفتوحة
+                    - generic [ref=f15e91]: "2"
+                    - generic [ref=f15e92]: عملاء محتملون في مراحل البيع النشطة
+              - generic [ref=f15e96]:
+                - heading "تباين الميزانية" [level=3] [ref=f15e98]
+                - generic [ref=f15e99]:
+                  - generic [ref=f15e101]:
+                    - generic [ref=f15e102]: إجمالي الميزانية المعتمدة
+                    - generic [ref=f15e104]: 15,050,000.00
+                    - generic [ref=f15e105]: المجموع من إصدارات الميزانية المعتمدة فقط
+                  - generic [ref=f15e110]:
+                    - generic [ref=f15e111]: الالتزامات المثبّتة
+                    - generic [ref=f15e113]: 105,000.00 (2)
+                    - generic [ref=f15e114]: الالتزامات المثبّتة (المعتمدة) فقط
+                  - generic [ref=f15e119]:
+                    - generic [ref=f15e120]: التكاليف الفعلية المعتمدة
+                    - generic [ref=f15e122]: 29,000.00 (3)
+                    - generic [ref=f15e123]: التكاليف المعتمدة فقط — المسودات مستبعدة
+                  - generic [ref=f15e128]:
+                    - generic [ref=f15e129]: تباين الميزانية
+                    - generic [ref=f15e131]: 14,916,000.00
+                    - generic [ref=f15e132]: ضمن الميزانية
+              - generic [ref=f15e136]:
+                - heading "إحصائيات الإشغال" [level=3] [ref=f15e138]
+                - generic [ref=f15e139]:
+                  - generic [ref=f15e141]:
+                    - generic [ref=f15e142]: معدل الإشغال
+                    - generic [ref=f15e144]: 4.2%
+                    - generic [ref=f15e145]: المؤجرة مقابل كل الوحدات غير المباعة — 1/24
+                  - generic [ref=f15e150]:
+                    - generic [ref=f15e151]: الوحدات المشغولة
+                    - generic [ref=f15e153]: "1"
+                    - generic [ref=f15e154]: وحدات بعقد إيجار نشط
+                  - generic [ref=f15e159]:
+                    - generic [ref=f15e160]: الوحدات الشاغرة
+                    - generic [ref=f15e162]: "20"
+                    - generic [ref=f15e163]: وحدات جاهزة، متاحة للإيجار أو البيع
+                  - generic [ref=f15e168]:
+                    - generic [ref=f15e169]: الوحدات المباعة
+                    - generic [ref=f15e171]: "0"
+                    - generic [ref=f15e172]: "محجوزة: 2 · متاحة: 20"
+                  - generic [ref=f15e177]:
+                    - generic [ref=f15e178]: قيد الصيانة
+                    - generic [ref=f15e180]: "1"
+                    - generic [ref=f15e181]: وحدات تحت الإصلاح
+          - generic:
+            - dialog
+          - generic:
+            - dialog
+          - generic:
+            - dialog
+    - complementary [ref=f15e190]:
+      - link "قواميكس قواميكس QAWAMIX" [ref=f15e194] [cursor=pointer]:
+        - /url: http://real-estate-system.test/admin
+        - generic [ref=f15e196]:
+          - img "قواميكس" [ref=f15e197]
+          - generic [ref=f15e198]:
+            - generic [ref=f15e199]: قواميكس
+            - generic [ref=f15e200]: QAWAMIX
+      - navigation [ref=f15e201]:
+        - list [ref=f15e202]:
+          - listitem [ref=f15e203]:
+            - list [ref=f15e204]:
+              - listitem [ref=f15e205]:
+                - link "لوحة التحكم" [ref=f15e206] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin
+          - listitem [ref=f15e210]:
+            - generic [ref=f15e211] [cursor=pointer]:
+              - generic [ref=f15e212]: التقارير
+              - button "التقارير" [expanded] [ref=f15e213]
+            - list [ref=f15e217]:
+              - listitem [ref=f15e218]:
+                - link "التقرير المالي" [ref=f15e219] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/financial-report
+              - listitem [ref=f15e223]:
+                - link "التحصيلات" [ref=f15e224] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/collections-report
+              - listitem [ref=f15e228]:
+                - link "الأرصدة المستحقة" [ref=f15e229] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/receivables-report
+              - listitem [ref=f15e233]:
+                - link "جرد الوحدات" [ref=f15e234] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/unit-inventory-report
+              - listitem [ref=f15e238]:
+                - link "ملخص المصروفات" [ref=f15e239] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/expenses-report
+          - listitem [ref=f15e243]:
+            - generic [ref=f15e244] [cursor=pointer]:
+              - generic [ref=f15e245]: 💼 المبيعات والتسويق
+              - button "💼 المبيعات والتسويق" [expanded] [ref=f15e246]
+            - list [ref=f15e250]:
+              - listitem [ref=f15e251]:
+                - link "العقود" [ref=f15e252] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/contracts
+              - listitem [ref=f15e256]:
+                - link "قوالب العقود" [ref=f15e257] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/contract-templates
+          - listitem [ref=f15e261]:
+            - generic [ref=f15e262] [cursor=pointer]:
+              - generic [ref=f15e263]: 💼 إدارة العملاء
+              - button "💼 إدارة العملاء" [expanded] [ref=f15e264]
+            - list [ref=f15e268]:
+              - listitem [ref=f15e269]:
+                - link "الأنشطة" [ref=f15e270] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/crm-activities
+              - listitem [ref=f15e274]:
+                - link "مسارات إدارة العملاء" [ref=f15e275] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/crm-pipelines
+              - listitem [ref=f15e279]:
+                - link "العملاء المحتملون" [ref=f15e280] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/leads
+              - listitem [ref=f15e284]:
+                - link "الفرص" [ref=f15e285] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/opportunities
+              - listitem [ref=f15e289]:
+                - link "لوحة الفرص" [ref=f15e290] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/crm-kanban
+              - listitem [ref=f15e294]:
+                - link "العروض" [ref=f15e295] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/crm-offers
+              - listitem [ref=f15e299]:
+                - link "الحجوزات" [ref=f15e300] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/unit-reservations
+              - listitem [ref=f15e304]:
+                - link "كيف تعمل المبيعات" [ref=f15e305] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/how-sales-work
+          - listitem [ref=f15e309]:
+            - generic [ref=f15e310] [cursor=pointer]:
+              - generic [ref=f15e311]: 🏠 العقارات
+              - button "🏠 العقارات" [expanded] [ref=f15e312]
+            - list [ref=f15e316]:
+              - listitem [ref=f15e317]:
+                - link "الأطراف" [ref=f15e318] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/parties
+              - listitem [ref=f15e322]:
+                - link "المشاريع" [ref=f15e323] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/projects
+              - listitem [ref=f15e327]:
+                - link "استحواذات العقارات" [ref=f15e328] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/property-acquisitions
+              - listitem [ref=f15e332]:
+                - link "العقارات" [ref=f15e333] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/properties
+              - listitem [ref=f15e337]:
+                - link "الوحدات" [ref=f15e338] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/units
+              - listitem [ref=f15e342]:
+                - link "مزايا الوحدات" [ref=f15e343] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/unit-features
+          - listitem [ref=f15e347]:
+            - generic [ref=f15e348] [cursor=pointer]:
+              - generic [ref=f15e349]: إدارة الوصول
+              - button "إدارة الوصول" [expanded] [ref=f15e350]
+            - list [ref=f15e354]:
+              - listitem [ref=f15e355]:
+                - link "الأدوار 21" [ref=f15e356] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/shield/roles
+                  - generic [ref=f15e359]: الأدوار
+                  - generic [ref=f15e360]: "21"
+          - listitem [ref=f15e364]:
+            - generic [ref=f15e365] [cursor=pointer]:
+              - generic [ref=f15e366]: 🏢 النظام الأساسي
+              - button "🏢 النظام الأساسي" [expanded] [ref=f15e367]
+            - list [ref=f15e371]:
+              - listitem [ref=f15e372]:
+                - link "الشركات" [ref=f15e373] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/companies
+              - listitem [ref=f15e377]:
+                - link "نظرة عامة على الاشتراك" [ref=f15e378] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/company-subscription-overview
+              - listitem [ref=f15e382]:
+                - link "المواقع" [ref=f15e383] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/locations
+              - listitem [ref=f15e388]:
+                - link "الباقات" [ref=f15e389] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/plans
+              - listitem [ref=f15e393]:
+                - link "المستخدمون" [ref=f15e394] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/users
+              - listitem [ref=f15e398]:
+                - link "الاشتراكات" [ref=f15e399] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/subscriptions
+              - listitem [ref=f15e403]:
+                - link "إعدادات الشركة" [ref=f15e404] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/company-settings
+          - listitem [ref=f15e409]:
+            - generic [ref=f15e410] [cursor=pointer]:
+              - generic [ref=f15e411]: 👥 الأشخاص
+              - button "👥 الأشخاص" [expanded] [ref=f15e412]
+            - list [ref=f15e416]:
+              - listitem [ref=f15e417]:
+                - link "المستأجرون" [ref=f15e418] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/tenants
+          - listitem [ref=f15e422]:
+            - generic [ref=f15e423] [cursor=pointer]:
+              - generic [ref=f15e424]: 👥 الأفراد
+              - button "👥 الأفراد" [expanded] [ref=f15e425]
+            - list [ref=f15e429]:
+              - listitem [ref=f15e430]:
+                - link "الموظفون" [ref=f15e431] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/employees
+          - listitem [ref=f15e435]:
+            - generic [ref=f15e436] [cursor=pointer]:
+              - generic [ref=f15e437]: 💼 العمليات
+              - button "💼 العمليات" [expanded] [ref=f15e438]
+            - list [ref=f15e442]:
+              - listitem [ref=f15e443]:
+                - link "إدارة الصيانة" [ref=f15e444] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/maintenance-requests
+              - listitem [ref=f15e448]:
+                - link "المصروفات" [ref=f15e449] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/expenses
+              - listitem [ref=f15e453]:
+                - link "الدفعات" [ref=f15e454] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/payments
+              - listitem [ref=f15e458]:
+                - link "سجل الإيجارات" [ref=f15e459] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/rent-roll
+          - listitem [ref=f15e463]:
+            - generic [ref=f15e464] [cursor=pointer]:
+              - generic [ref=f15e465]: المنصة
+              - button "المنصة" [expanded] [ref=f15e466]
+            - list [ref=f15e470]:
+              - listitem [ref=f15e471]:
+                - link "النسخ الاحتياطي لقاعدة البيانات" [ref=f15e472] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/database-backups
+  - generic:
+    - status

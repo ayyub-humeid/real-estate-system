@@ -45,7 +45,8 @@ class FinancialVarianceWidget extends BaseWidget
             return $this->projectStats($this->record);
         }
 
-        $cacheKey = 'fin_variance_v3_' . ($isSuperAdmin ? 'all' : ($companyId ?? '0'));
+        // The cached Stat objects hold translated text, so the locale must be part of the key.
+        $cacheKey = 'fin_variance_v4_' . app()->getLocale() . '_' . ($isSuperAdmin ? 'all' : ($companyId ?? '0'));
 
         return Cache::remember($cacheKey, 300, function () use ($isSuperAdmin, $companyId) {
             return $this->globalStats($isSuperAdmin, $companyId);

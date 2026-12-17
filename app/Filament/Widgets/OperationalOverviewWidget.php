@@ -45,7 +45,8 @@ class OperationalOverviewWidget extends BaseWidget
         $user = auth()->user();
         $isSuperAdmin = $user->isSuperAdmin();
         $companyId = $user->company_id;
-        $cacheKey = 'ops_overview_v2_' . ($isSuperAdmin ? 'all' : ($companyId ?? '0'));
+        // The cached Stat objects hold translated text, so the locale must be part of the key.
+        $cacheKey = 'ops_overview_v3_' . app()->getLocale() . '_' . ($isSuperAdmin ? 'all' : ($companyId ?? '0'));
 
         return Cache::remember($cacheKey, 300, function () use ($isSuperAdmin, $companyId) {
             $scope = fn ($query) => (! $isSuperAdmin && $companyId)

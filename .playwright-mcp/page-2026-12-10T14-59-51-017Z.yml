@@ -1,0 +1,241 @@
+- generic [active] [ref=f4e1]:
+  - generic [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - navigation [ref=f4e5]:
+        - button "قائمة المستخدم" [ref=f4e9] [cursor=pointer]:
+          - img "صورة شخصية لـ Super Admin" [ref=f4e10]
+      - main [ref=f4e11]:
+        - generic [ref=f4e12]:
+          - generic [ref=f4e13]:
+            - generic [ref=f4e14]:
+              - generic [ref=f4e15]:
+                - heading "ملخص المصروفات" [level=1] [ref=f4e16]
+                - paragraph [ref=f4e17]: المصروفات المدفوعة حسب العقار والتصنيف.
+              - button "تنزيل CSV" [ref=f4e20] [cursor=pointer]
+            - generic [ref=f4e25]:
+              - generic [ref=f4e29]:
+                - generic [ref=f4e32]:
+                  - generic [ref=f4e33]: العقار
+                  - combobox [ref=f4e40]:
+                    - generic [ref=f4e41]: كل العقارات
+                - generic [ref=f4e46]:
+                  - generic [ref=f4e47]: من
+                  - button [ref=f4e54] [cursor=pointer]:
+                    - textbox "من" [ref=f4e55]:
+                      - /placeholder: ""
+                      - text: 01/01/2026
+                - generic [ref=f4e58]:
+                  - generic [ref=f4e59]: إلى
+                  - button [ref=f4e66] [cursor=pointer]:
+                    - textbox "إلى" [ref=f4e67]:
+                      - /placeholder: ""
+                      - text: 10/12/2026
+              - generic [ref=f4e69]:
+                - term [ref=f4e70]: إجمالي المدفوع (USD)
+                - definition [ref=f4e71]: 34,400.00 $
+              - generic [ref=f4e72]:
+                - table [ref=f4e74]:
+                  - rowgroup [ref=f4e75]:
+                    - row [ref=f4e76]:
+                      - columnheader "العقار" [ref=f4e77]
+                      - columnheader "التصنيف" [ref=f4e78]
+                      - columnheader "العملة" [ref=f4e79]
+                      - columnheader "العدد" [ref=f4e80]
+                      - columnheader "الإجمالي" [ref=f4e81]
+                  - rowgroup [ref=f4e82]:
+                    - row [ref=f4e83]:
+                      - cell "—" [ref=f4e84]
+                      - cell "رواتب" [ref=f4e85]
+                      - cell "USD" [ref=f4e86]
+                      - cell "1" [ref=f4e87]
+                      - cell "32,000.00 $" [ref=f4e88]
+                    - row [ref=f4e89]:
+                      - cell "—" [ref=f4e90]
+                      - cell "ضرائب" [ref=f4e91]
+                      - cell "USD" [ref=f4e92]
+                      - cell "2" [ref=f4e93]
+                      - cell "2,400.00 $" [ref=f4e94]
+                - paragraph [ref=f4e95]: 2 صف
+          - generic:
+            - dialog
+          - generic:
+            - dialog
+          - generic:
+            - dialog
+    - complementary [ref=f4e96]:
+      - link "قواميكس قواميكس QAWAMIX" [ref=f4e100] [cursor=pointer]:
+        - /url: http://real-estate-system.test/admin
+        - generic [ref=f4e102]:
+          - img "قواميكس" [ref=f4e103]
+          - generic [ref=f4e104]:
+            - generic [ref=f4e105]: قواميكس
+            - generic [ref=f4e106]: QAWAMIX
+      - navigation [ref=f4e107]:
+        - list [ref=f4e108]:
+          - listitem [ref=f4e109]:
+            - list [ref=f4e110]:
+              - listitem [ref=f4e111]:
+                - link "لوحة التحكم" [ref=f4e112] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin
+          - listitem [ref=f4e116]:
+            - generic [ref=f4e117] [cursor=pointer]:
+              - generic [ref=f4e118]: التقارير
+              - button "التقارير" [expanded] [ref=f4e119]
+            - list [ref=f4e123]:
+              - listitem [ref=f4e124]:
+                - link "التقرير المالي" [ref=f4e125] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/financial-report
+              - listitem [ref=f4e129]:
+                - link "التحصيلات" [ref=f4e130] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/collections-report
+              - listitem [ref=f4e134]:
+                - link "الأرصدة المستحقة" [ref=f4e135] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/receivables-report
+              - listitem [ref=f4e139]:
+                - link "جرد الوحدات" [ref=f4e140] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/unit-inventory-report
+              - listitem [ref=f4e144]:
+                - link "ملخص المصروفات" [ref=f4e145] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/expenses-report
+          - listitem [ref=f4e149]:
+            - generic [ref=f4e150] [cursor=pointer]:
+              - generic [ref=f4e151]: 💼 المبيعات والتسويق
+              - button "💼 المبيعات والتسويق" [expanded] [ref=f4e152]
+            - list [ref=f4e156]:
+              - listitem [ref=f4e157]:
+                - link "العقود" [ref=f4e158] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/contracts
+              - listitem [ref=f4e162]:
+                - link "قوالب العقود" [ref=f4e163] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/contract-templates
+          - listitem [ref=f4e167]:
+            - generic [ref=f4e168] [cursor=pointer]:
+              - generic [ref=f4e169]: 💼 إدارة العملاء
+              - button "💼 إدارة العملاء" [expanded] [ref=f4e170]
+            - list [ref=f4e174]:
+              - listitem [ref=f4e175]:
+                - link "الأنشطة" [ref=f4e176] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/crm-activities
+              - listitem [ref=f4e180]:
+                - link "مسارات إدارة العملاء" [ref=f4e181] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/crm-pipelines
+              - listitem [ref=f4e185]:
+                - link "العملاء المحتملون" [ref=f4e186] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/leads
+              - listitem [ref=f4e190]:
+                - link "الفرص" [ref=f4e191] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/opportunities
+              - listitem [ref=f4e195]:
+                - link "لوحة الفرص" [ref=f4e196] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/crm-kanban
+              - listitem [ref=f4e200]:
+                - link "العروض" [ref=f4e201] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/crm-offers
+              - listitem [ref=f4e205]:
+                - link "الحجوزات" [ref=f4e206] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/unit-reservations
+              - listitem [ref=f4e210]:
+                - link "كيف تعمل المبيعات" [ref=f4e211] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/how-sales-work
+          - listitem [ref=f4e215]:
+            - generic [ref=f4e216] [cursor=pointer]:
+              - generic [ref=f4e217]: 🏠 العقارات
+              - button "🏠 العقارات" [expanded] [ref=f4e218]
+            - list [ref=f4e222]:
+              - listitem [ref=f4e223]:
+                - link "الأطراف" [ref=f4e224] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/parties
+              - listitem [ref=f4e228]:
+                - link "المشاريع" [ref=f4e229] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/projects
+              - listitem [ref=f4e233]:
+                - link "استحواذات العقارات" [ref=f4e234] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/property-acquisitions
+              - listitem [ref=f4e238]:
+                - link "العقارات" [ref=f4e239] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/properties
+              - listitem [ref=f4e243]:
+                - link "الوحدات" [ref=f4e244] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/units
+              - listitem [ref=f4e248]:
+                - link "مزايا الوحدات" [ref=f4e249] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/unit-features
+          - listitem [ref=f4e253]:
+            - generic [ref=f4e254] [cursor=pointer]:
+              - generic [ref=f4e255]: إدارة الوصول
+              - button "إدارة الوصول" [expanded] [ref=f4e256]
+            - list [ref=f4e260]:
+              - listitem [ref=f4e261]:
+                - link "الأدوار 21" [ref=f4e262] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/shield/roles
+                  - generic [ref=f4e265]: الأدوار
+                  - generic [ref=f4e266]: "21"
+          - listitem [ref=f4e270]:
+            - generic [ref=f4e271] [cursor=pointer]:
+              - generic [ref=f4e272]: 🏢 النظام الأساسي
+              - button "🏢 النظام الأساسي" [expanded] [ref=f4e273]
+            - list [ref=f4e277]:
+              - listitem [ref=f4e278]:
+                - link "الشركات" [ref=f4e279] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/companies
+              - listitem [ref=f4e283]:
+                - link "نظرة عامة على الاشتراك" [ref=f4e284] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/company-subscription-overview
+              - listitem [ref=f4e288]:
+                - link "المواقع" [ref=f4e289] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/locations
+              - listitem [ref=f4e294]:
+                - link "الباقات" [ref=f4e295] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/plans
+              - listitem [ref=f4e299]:
+                - link "المستخدمون" [ref=f4e300] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/users
+              - listitem [ref=f4e304]:
+                - link "الاشتراكات" [ref=f4e305] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/subscriptions
+              - listitem [ref=f4e309]:
+                - link "إعدادات الشركة" [ref=f4e310] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/company-settings
+          - listitem [ref=f4e315]:
+            - generic [ref=f4e316] [cursor=pointer]:
+              - generic [ref=f4e317]: 👥 الأشخاص
+              - button "👥 الأشخاص" [expanded] [ref=f4e318]
+            - list [ref=f4e322]:
+              - listitem [ref=f4e323]:
+                - link "المستأجرون" [ref=f4e324] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/tenants
+          - listitem [ref=f4e328]:
+            - generic [ref=f4e329] [cursor=pointer]:
+              - generic [ref=f4e330]: 👥 الأفراد
+              - button "👥 الأفراد" [expanded] [ref=f4e331]
+            - list [ref=f4e335]:
+              - listitem [ref=f4e336]:
+                - link "الموظفون" [ref=f4e337] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/employees
+          - listitem [ref=f4e341]:
+            - generic [ref=f4e342] [cursor=pointer]:
+              - generic [ref=f4e343]: 💼 العمليات
+              - button "💼 العمليات" [expanded] [ref=f4e344]
+            - list [ref=f4e348]:
+              - listitem [ref=f4e349]:
+                - link "إدارة الصيانة" [ref=f4e350] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/maintenance-requests
+              - listitem [ref=f4e354]:
+                - link "المصروفات" [ref=f4e355] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/expenses
+              - listitem [ref=f4e359]:
+                - link "الدفعات" [ref=f4e360] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/payments
+              - listitem [ref=f4e364]:
+                - link "سجل الإيجارات" [ref=f4e365] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/rent-roll
+          - listitem [ref=f4e369]:
+            - generic [ref=f4e370] [cursor=pointer]:
+              - generic [ref=f4e371]: المنصة
+              - button "المنصة" [expanded] [ref=f4e372]
+            - list [ref=f4e376]:
+              - listitem [ref=f4e377]:
+                - link "النسخ الاحتياطي لقاعدة البيانات" [ref=f4e378] [cursor=pointer]:
+                  - /url: http://real-estate-system.test/admin/database-backups
+  - generic:
+    - status

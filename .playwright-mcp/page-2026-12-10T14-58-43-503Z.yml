@@ -1,0 +1,59 @@
+- generic [active] [ref=f1e1]:
+  - main [ref=f1e2]:
+    - generic [ref=f1e4]:
+      - generic [ref=f1e5]:
+        - button "العربية" [ref=f1e7] [cursor=pointer]
+        - generic [ref=f1e8]:
+          - img "QAWAMIX" [ref=f1e10]
+          - paragraph [ref=f1e11]: Secure workspace
+          - heading "Welcome back" [level=1] [ref=f1e12]
+          - paragraph [ref=f1e13]: Sign in to manage your real-estate operations with clarity and confidence.
+          - generic [ref=f1e14]:
+            - generic [ref=f1e15]:
+              - generic [ref=f1e18]:
+                - generic [ref=f1e21]:
+                  - text: Email address
+                  - superscript [ref=f1e22]: "*"
+                - generic [ref=f1e23]:
+                  - textbox "Email address*" [ref=f1e26]: super@admin.com
+                  - paragraph [ref=f1e103]: These credentials do not match our records.
+              - generic [ref=f1e29]:
+                - generic [ref=f1e32]:
+                  - text: Password
+                  - superscript [ref=f1e33]: "*"
+                - generic [ref=f1e35]:
+                  - textbox "Password*" [ref=f1e37]: "123456"
+                  - button "Show password" [ref=f1e40] [cursor=pointer]
+              - generic [ref=f1e49]:
+                - checkbox "Remember me" [ref=f1e50]
+                - generic [ref=f1e51]: Remember me
+            - button "Sign in" [ref=f1e54] [cursor=pointer]
+          - paragraph [ref=f1e56]: Secure access for authorized team members.
+      - complementary "QAWAMIX real-estate platform" [ref=f1e57]:
+        - generic [ref=f1e58]:
+          - generic [ref=f1e59]:
+            - img "QAWAMIX" [ref=f1e61]
+            - generic [ref=f1e62]:
+              - generic [ref=f1e63]: QAWAMIX
+              - generic [ref=f1e64]: Real estate, connected.
+          - generic [ref=f1e65]:
+            - heading "Every real-estate decision, in one clear place." [level=2] [ref=f1e66]
+            - paragraph [ref=f1e67]: Connect projects, units, finances, customers, and contracts through one operating system built for ambitious real-estate teams.
+          - generic [ref=f1e68]:
+            - generic [ref=f1e69]:
+              - generic [ref=f1e73]: Project control
+              - generic [ref=f1e74]: Plan every property and unit.
+            - generic [ref=f1e75]:
+              - generic [ref=f1e79]: Financial clarity
+              - generic [ref=f1e80]: Track every commitment and cost.
+            - generic [ref=f1e81]:
+              - generic [ref=f1e85]: Customer momentum
+              - generic [ref=f1e86]: Move opportunities forward.
+  - generic:
+    - status
+  - generic [ref=f1e88]:
+    - button "Edit this page with Herd" [ref=f1e89] [cursor=pointer]:
+      - generic [ref=f1e90]: Edit with
+      - generic [ref=f1e95]: Herd
+    - button "Show dev stack processes" [ref=f1e96] [cursor=pointer]
+    - button "Hide badge for this session" [ref=f1e99] [cursor=pointer]

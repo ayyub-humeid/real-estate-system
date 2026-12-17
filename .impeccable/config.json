@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "public/css/filament/forms/forms.css"
+        ],
+        "createdAt": "2026-12-10T11:49:15.387Z",
+        "reason": "agent triage: third-party compiled Filament vendor asset restored from git, not project design"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "public/js/filament/forms/components/color-picker.js"
+        ],
+        "createdAt": "2026-12-10T12:02:48.041Z",
+        "reason": "agent triage: third-party compiled Filament vendor asset restored from git, not project design"
+      }
+    ]
+  }
+}
