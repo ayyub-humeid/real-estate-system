@@ -34,11 +34,19 @@ final class AmountInWords
     private const AR_CURRENCIES = [
         'USD' => ['دولار أمريكي', 'دولاران أمريكيان', 'دولارات أمريكية', 'دولاراً أمريكياً'],
         'ILS' => ['شيكل إسرائيلي', 'شيكلان إسرائيليان', 'شواكل إسرائيلية', 'شيكلاً إسرائيلياً'],
+        'SAR' => ['ريال سعودي', 'ريالان سعوديان', 'ريالات سعودية', 'ريالاً سعودياً'],
+        'JOD' => ['دينار أردني', 'ديناران أردنيان', 'دنانير أردنية', 'ديناراً أردنياً'],
+        'AED' => ['درهم إماراتي', 'درهمان إماراتيان', 'دراهم إماراتية', 'درهماً إماراتياً'],
+        'EUR' => ['يورو', 'يورو', 'يورو', 'يورو'],
     ];
 
     private const EN_CURRENCIES = [
         'USD' => ['US dollar', 'US dollars'],
         'ILS' => ['Israeli shekel', 'Israeli shekels'],
+        'SAR' => ['Saudi riyal', 'Saudi riyals'],
+        'JOD' => ['Jordanian dinar', 'Jordanian dinars'],
+        'AED' => ['UAE dirham', 'UAE dirhams'],
+        'EUR' => ['euro', 'euros'],
     ];
 
     private const LIMIT = 1_000_000_000_000_000;

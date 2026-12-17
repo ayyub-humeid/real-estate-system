@@ -96,7 +96,7 @@ class OpportunityResource extends Resource
                 Forms\Components\Select::make('currency')
                     ->label(__('crm.fields.currency'))
                     ->options(Currency::options())
-                    ->default('USD')
+                    ->default(fn (): string => Currency::forCompany())
                     ->native(false)
                     ->searchable(),
                 Forms\Components\TextInput::make('preferred_property_type')->label(__('crm.fields.preferred_property_type')),

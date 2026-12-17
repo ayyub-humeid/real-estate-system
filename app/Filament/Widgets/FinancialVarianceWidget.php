@@ -2,7 +2,7 @@
 
 namespace App\Filament\Widgets;
 
-use App\Enums\{ActualCostStatus, FinancialCommitmentStatus, ProjectBudgetStatus};
+use App\Enums\{ActualCostStatus, Currency, FinancialCommitmentStatus, ProjectBudgetStatus};
 use App\Models\{ActualCost, FinancialCommitment, Project, ProjectBudget};
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -45,7 +45,7 @@ class FinancialVarianceWidget extends BaseWidget
             return $this->projectStats($this->record);
         }
 
-        $cacheKey = 'fin_variance_v2_' . ($isSuperAdmin ? 'all' : ($companyId ?? '0'));
+        $cacheKey = 'fin_variance_v3_' . ($isSuperAdmin ? 'all' : ($companyId ?? '0'));
 
         return Cache::remember($cacheKey, 300, function () use ($isSuperAdmin, $companyId) {
             return $this->globalStats($isSuperAdmin, $companyId);
@@ -110,28 +110,36 @@ class FinancialVarianceWidget extends BaseWidget
             $actualCostQuery->where('company_id', $companyId);
         }
 
-        $budgetTotal = (float) $budgetQuery
-            ->withSum('items as planned_total', 'planned_amount')
-            ->get()
-            ->sum('planned_total');
+        // Amounts are stored in their project's currency; different currencies are never added together.
+        $currencies = Project::withoutGlobalScopes()->pluck('currency', 'id');
+        $byCurrency = fn ($rows) => $rows
+            ->groupBy(fn ($row): string => $currencies[$row->project_id] ?? Currency::USD->value)
+            ->map(fn ($group): float => (float) $group->sum('total'));
+
+        $budgets = $byCurrency($budgetQuery->withSum('items as total', 'planned_amount')->get());
 
         $commitmentCount = (int) (clone $commitmentQuery)->count();
-        $commitmentTotal = (float) $commitmentQuery->sum('budget_amount');
+        $commitments = $byCurrency($commitmentQuery->selectRaw('project_id, SUM(budget_amount) as total')->groupBy('project_id')->get());
 
         $actualCostCount = (int) (clone $actualCostQuery)->count();
-        $actualCostTotal = (float) $actualCostQuery->sum('budget_amount');
+        $actualCosts = $byCurrency($actualCostQuery->selectRaw('project_id, SUM(budget_amount) as total')->groupBy('project_id')->get());
 
-        $variance = $budgetTotal - $commitmentTotal - $actualCostTotal;
+        $variance = $budgets->keys()->merge($commitments->keys())->merge($actualCosts->keys())->unique()
+            ->mapWithKeys(fn (string $currency): array => [
+                $currency => $budgets->get($currency, 0) - $commitments->get($currency, 0) - $actualCosts->get($currency, 0),
+            ]);
+        $withinBudget = $variance->every(fn (float $amount): bool => $amount >= 0);
+        $format = fn ($totals): string => Currency::formatTotals($totals) ?: number_format(0, 2);
 
         return [
-            Stat::make(__('dashboard.kpis.approved_budget'), number_format($budgetTotal, 2))
+            Stat::make(__('dashboard.kpis.approved_budget'), $format($budgets))
                 ->description(__('dashboard.descriptions.budget_planned'))
                 ->descriptionIcon('heroicon-m-calculator')
                 ->color('info'),
 
             Stat::make(
                 __('dashboard.kpis.committed_obligations'),
-                number_format($commitmentTotal, 2) . ' (' . $commitmentCount . ')'
+                $format($commitments) . ' (' . $commitmentCount . ')'
             )
                 ->description(__('dashboard.descriptions.committed_obligations'))
                 ->descriptionIcon('heroicon-m-document-currency-dollar')
@@ -139,16 +147,16 @@ class FinancialVarianceWidget extends BaseWidget
 
             Stat::make(
                 __('dashboard.kpis.approved_actual_costs'),
-                number_format($actualCostTotal, 2) . ' (' . $actualCostCount . ')'
+                $format($actualCosts) . ' (' . $actualCostCount . ')'
             )
                 ->description(__('dashboard.descriptions.approved_actual_costs'))
                 ->descriptionIcon('heroicon-m-receipt-percent')
                 ->color('success'),
 
-            Stat::make(__('dashboard.kpis.budget_variance'), number_format($variance, 2))
-                ->description($variance >= 0 ? __('dashboard.kpis.under_budget') : __('dashboard.kpis.over_budget'))
-                ->descriptionIcon('heroicon-m-arrow-trending-' . ($variance >= 0 ? 'down' : 'up'))
-                ->color($variance >= 0 ? 'success' : 'danger'),
+            Stat::make(__('dashboard.kpis.budget_variance'), $format($variance))
+                ->description($withinBudget ? __('dashboard.kpis.under_budget') : __('dashboard.kpis.over_budget'))
+                ->descriptionIcon('heroicon-m-arrow-trending-' . ($withinBudget ? 'down' : 'up'))
+                ->color($withinBudget ? 'success' : 'danger'),
         ];
     }
 }

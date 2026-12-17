@@ -35,7 +35,7 @@ return [
         'approved_actual_costs' => 'التكاليف المعتمدة فقط — المسودات مستبعدة',
         'one_baseline_per_project' => 'خطوط أساس الميزانية المعتمدة عبر المشاريع',
         'active_commitments_detail' => ':count مثبّت | المسودات والملغاة مستبعدة',
-        'completed_payments_detail' => ':count مكتملة صادرة | :currency تفصيل',
+        'completed_payments_detail' => 'دفعات صادرة مكتملة | التفصيل حسب العملة',
         'occupancy_percentage' => 'المؤجرة مقابل كل الوحدات غير المباعة',
         'total_rented_units' => 'وحدات بعقد إيجار نشط',
         'sales_inventory' => 'محجوزة: :reserved · متاحة: :ready',

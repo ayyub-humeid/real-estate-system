@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\UnitResource\Pages;
 
+use App\Enums\Currency;
 use App\Filament\Resources\UnitResource;
 use App\Enums\UnitStatus;
 use App\Enums\UnitType;
@@ -95,7 +96,7 @@ class ViewUnit extends ViewRecord
                                 ->schema([
                                     Infolists\Components\TextEntry::make('rent_price')
                                         ->label(__('Legacy rent reference'))
-                                        ->money('USD')
+                                        ->money(fn ($record): string => $record->rent_currency ?: Currency::forCompany($record->company_id))
                                         ->size(Infolists\Components\TextEntry\TextEntrySize::Large)
                                         ->color('success')
                                         ->weight('bold')

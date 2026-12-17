@@ -225,7 +225,7 @@ class ContractResource extends Resource
             Forms\Components\Select::make('currency')
                 ->label(__('Currency'))
                 ->options(Currency::options())
-                ->default('USD')
+                ->default(fn (): string => Currency::forCompany())
                 ->native(false)
                 ->searchable()
                 ->required(),

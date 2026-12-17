@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\UnitResource\RelationManagers;
 
+use App\Enums\Currency;
 use App\Enums\MaintenancePriority;
 use App\Enums\MaintenanceStatus;
 use App\Filament\Support\MaintenanceUnitNotice;
@@ -78,11 +79,11 @@ class MaintenanceRequestsRelationManager extends RelationManager
                                 Forms\Components\TextInput::make('estimated_cost')
                                     ->label(__('Estimated Cost'))
                                     ->numeric()
-                                    ->prefix('$'),
+                                    ->prefix(fn (): string => Currency::symbolFor($this->getOwnerRecord()->company_id)),
                                 Forms\Components\TextInput::make('actual_cost')
                                     ->label(__('Actual Cost'))
                                     ->numeric()
-                                    ->prefix('$'),
+                                    ->prefix(fn (): string => Currency::symbolFor($this->getOwnerRecord()->company_id)),
                             ]),
 
                         Forms\Components\Hidden::make('reported_by_id')
@@ -112,7 +113,7 @@ class MaintenanceRequestsRelationManager extends RelationManager
                     ->formatStateUsing(fn (?string $state): string => MaintenancePriority::labelFor($state)),
                 Tables\Columns\TextColumn::make('actual_cost')
                     ->label(__('Actual Cost'))
-                    ->money('USD'),
+                    ->money(fn ($record): string => Currency::forCompany($record->company_id)),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label(__('Created at'))
                     ->dateTime()

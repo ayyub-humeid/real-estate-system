@@ -35,3 +35,7 @@ Thumbs.db
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Browser test output (the pictures in demo-screenshots are kept)
+/test-results
+/playwright-report

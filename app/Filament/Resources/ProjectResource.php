@@ -46,7 +46,7 @@ class ProjectResource extends Resource
             Forms\Components\Select::make('currency')
                 ->label(__('Currency'))
                 ->options(Currency::options())
-                ->default('USD')
+                ->default(fn (): string => Currency::forCompany())
                 ->searchable()
                 ->native(false)
                 ->required()

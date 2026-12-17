@@ -78,7 +78,7 @@ class QuickRentAction
                 ->columnSpanFull(),
             Forms\Components\Grid::make(['default' => 1, 'md' => 3])->schema([
                 Forms\Components\TextInput::make('rent_amount')->label(__('quick_rent.rent_amount'))->numeric()->minValue(0.01)->required()->default($unit->rent_price)->live(onBlur: true),
-                Forms\Components\Select::make('currency')->label(__('quick_rent.currency'))->options(Currency::options())->default('USD')->required()->native(false),
+                Forms\Components\Select::make('currency')->label(__('quick_rent.currency'))->options(Currency::options())->default($unit->rent_currency ?: Currency::forCompany($unit->company_id))->required()->native(false),
                 Forms\Components\Select::make('rent_frequency')->label(__('quick_rent.frequency'))->options(RentFrequency::class)->default(RentFrequency::Monthly->value)->required()->native(false)->live(),
                 Forms\Components\DatePicker::make('start_date')->label(__('quick_rent.start_date'))->displayFormat('d/m/Y')->default(today())->required(),
                 Forms\Components\TextInput::make('term_months')->label(__('quick_rent.term_months'))->integer()->minValue(1)->maxValue(600)->default(12)->required()->live(onBlur: true),

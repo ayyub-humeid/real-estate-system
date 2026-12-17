@@ -84,11 +84,12 @@ class ListingResource extends Resource
                         }),
                     Forms\Components\TextInput::make('title')->label(__('Title'))->required()->maxLength(255)->columnSpan(2),
                     Forms\Components\Textarea::make('description')->label(__('Description'))->rows(4)->columnSpanFull(),
-                    Forms\Components\TextInput::make('asking_price')->label(__('Asking price'))->numeric()->minValue(0.01)->required()->prefix('$'),
+                    Forms\Components\TextInput::make('asking_price')->label(__('Asking price'))->numeric()->minValue(0.01)->required()->prefix(fn (Forms\Get $get): ?string => Currency::tryFrom((string) $get('currency'))?->getSymbol()),
                     Forms\Components\Select::make('currency')
                         ->label(__('Currency'))
                         ->options(Currency::options())
-                        ->default('USD')
+                        ->default(fn (): string => Currency::forCompany())
+                        ->live()
                         ->native(false)
                         ->searchable()
                         ->required(),

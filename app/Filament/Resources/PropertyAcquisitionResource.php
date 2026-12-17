@@ -53,7 +53,7 @@ class PropertyAcquisitionResource extends Resource
             Forms\Components\Select::make('currency')
                 ->label(__('Currency'))
                 ->options(Currency::options())
-                ->default('ILS')
+                ->default(fn (): string => Currency::forCompany())
                 ->searchable()
                 ->native(false)
                 ->required(fn(Forms\Get $get): bool => filled($get('agreed_value'))),

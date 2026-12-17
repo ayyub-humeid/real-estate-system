@@ -2,6 +2,7 @@
 
 namespace App\Filament\Widgets;
 
+use App\Enums\Currency;
 use App\Enums\{ActualCostStatus, FinancialCommitmentStatus, PaymentStatus, ProjectBudgetStatus};
 use App\Models\{ActualCost, FinancialCommitment, Payment, ProjectBudget};
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
@@ -92,6 +93,6 @@ class FinancialOverviewStats extends BaseWidget
             return __('dashboard.descriptions.no_active_records');
         }
 
-        return $collection->map(fn ($row) => number_format($row->total, 2) . ' ' . $row->currency)->implode(' | ');
+        return Currency::formatTotals($collection->pluck('total', 'currency'));
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\Currency;
 use App\Filament\Resources\PropertyResource\Pages;
 use App\Filament\Resources\PropertyResource\RelationManagers;
 use App\Models\Property;
@@ -84,7 +85,7 @@ class PropertyResource extends Resource
                     Forms\Components\TextInput::make('rent_price')
                         ->label(__('Rent Price for Whole Property (Optional)'))
                         ->numeric()
-                        ->prefix('$')
+                        ->prefix(fn (Forms\Get $get, $record): string => Currency::symbolFor($get('company_id') ?: $record?->company_id))
                         ->maxValue(99999999.99)
                         ->columnSpanFull(),
 
@@ -186,7 +187,7 @@ class PropertyResource extends Resource
 
                 Tables\Columns\TextColumn::make('rent_price')
                     ->label(__('Rent Price'))
-                    ->money('USD')
+                    ->money(fn ($record): string => Currency::forCompany($record->company_id))
                     ->sortable()
                     ->toggleable(),
 

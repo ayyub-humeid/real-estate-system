@@ -41,7 +41,7 @@ class OfferPriceFields
                     Forms\Components\Select::make('currency')
                         ->label(__('crm.fields.currency'))
                         ->options(Currency::options())
-                        ->default($defaults['currency'] ?? Currency::USD->value)
+                        ->default($defaults['currency'] ?? Currency::forCompany())
                         ->native(false)
                         ->required($hasAmount),
                     Forms\Components\TextInput::make('down_payment_amount')
@@ -88,7 +88,7 @@ class OfferPriceFields
     public static function defaultsFor(?Opportunity $opportunity): array
     {
         $unit = $opportunity?->unit;
-        $currency = $opportunity?->currency ?: Currency::USD->value;
+        $currency = $opportunity?->currency ?: Currency::forCompany($opportunity?->company_id);
         if (! $unit) {
             return ['currency' => $currency];
         }

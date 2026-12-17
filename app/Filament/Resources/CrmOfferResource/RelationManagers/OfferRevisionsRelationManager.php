@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\CrmOfferResource\RelationManagers;
 
+use App\Enums\Currency;
 use App\Enums\{OfferApprovalStatus, OfferPaymentMethod, OfferProposedBySide, OfferRevisionStatus, OpportunityType, RentFrequency};
 use App\Models\{CrmOffer, CrmOfferRevision};
 use App\Services\OfferNegotiationService;
@@ -57,11 +58,12 @@ class OfferRevisionsRelationManager extends RelationManager
                 ->numeric()
                 ->minValue(0.01)
                 ->required(),
-            Forms\Components\TextInput::make('currency')
+            Forms\Components\Select::make('currency')
                 ->label(__('crm.fields.currency'))
-                ->length(3)
+                ->options(Currency::options())
+                ->native(false)
                 ->required()
-                ->default('USD'),
+                ->default(fn (): string => $this->getOwnerRecord()->latestRevision?->currency ?? Currency::forCompany($this->getOwnerRecord()->company_id)),
             Forms\Components\DateTimePicker::make('expires_at')
                 ->label(__('crm.offers.fields.expires_at'))
                 ->minDate(now()),

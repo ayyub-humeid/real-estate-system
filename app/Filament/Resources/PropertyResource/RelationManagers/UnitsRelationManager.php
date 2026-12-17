@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\PropertyResource\RelationManagers;
 
+use App\Enums\Currency;
 use App\Enums\UnitType;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -81,7 +82,7 @@ class UnitsRelationManager extends RelationManager
 
                 Tables\Columns\TextColumn::make('rent_price')
                     ->label(__('Legacy rent'))
-                    ->money('USD')
+                    ->money(fn ($record): string => $record->rent_currency ?: Currency::forCompany($record->company_id))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 

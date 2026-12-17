@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\ContractResource\RelationManagers;
 
-use App\Enums\{ContractInstallmentKind, ContractPaymentScheduleStatus, ContractVersionStatus};
+use App\Enums\{ContractInstallmentKind, ContractPaymentScheduleStatus, ContractVersionStatus, Currency};
 use App\Models\{ContractInstallment, ContractPaymentSchedule, ContractVersion, User};
 use App\Services\ContractFinancialService;
 use Filament\Forms;
@@ -51,8 +51,12 @@ class PaymentSchedulesRelationManager extends RelationManager
             ->modifyQueryUsing(fn ($query) => $query->with(['contractVersion', 'assignedTo'])->withCount('installments'))
             ->heading(__('contract_finance.navigation.payment_schedule'))
             ->description(function (): string {
-                $summary = app(ContractFinancialService::class)->summary($this->getOwnerRecord());
-                return __('contract_finance.fields.total_amount').': '.$summary['scheduled'].' · '.__('contract_finance.fields.received').': '.$summary['received'].' · '.__('contract_finance.fields.remaining').': '.$summary['outstanding'].' · '.__('contract_finance.fields.overdue').': '.$summary['overdue'];
+                $contract = $this->getOwnerRecord();
+                $summary = app(ContractFinancialService::class)->summary($contract);
+                $currency = $contract->paymentSchedules()->latest('id')->value('currency') ?? Currency::forCompany($contract->company_id);
+                $money = fn (string $key): string => Currency::formatTotals([$currency => $summary[$key]]);
+
+                return __('contract_finance.fields.total_amount').': '.$money('scheduled').' · '.__('contract_finance.fields.received').': '.$money('received').' · '.__('contract_finance.fields.remaining').': '.$money('outstanding').' · '.__('contract_finance.fields.overdue').': '.$money('overdue');
             })
             ->emptyStateHeading(__('contract_finance.empty.schedules_heading'))
             ->emptyStateDescription(__('contract_finance.empty.schedules_description'))

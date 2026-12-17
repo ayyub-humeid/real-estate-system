@@ -2,6 +2,8 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\Currency;
+use App\Models\Unit;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -88,7 +90,7 @@ class AgencyResource extends JsonResource
                     return [
                         'id' => $unit->id,
                         'title' => ($unit->property ? $unit->property->name : 'Unit') . ' ' . $unit->unit_number,
-                        'price' => '$' . number_format($unit->rent_price) . '/mo',
+                        'price' => self::monthlyPrice($unit),
                         'address' => $unit->property ? $unit->property->address : ($this->address ?? 'N/A'),
                         'beds' => (int) ($unit->bedrooms ?? 0),
                         'baths' => (int) ($unit->bathrooms ?? 0),
@@ -99,5 +101,14 @@ class AgencyResource extends JsonResource
                 });
             }),
         ];
+    }
+
+    /** "$1,500/mo" for dollars, "1,500 SAR/mo" for any other currency. */
+    private static function monthlyPrice(Unit $unit): string
+    {
+        $currency = Currency::tryFrom((string) $unit->rent_currency) ?? Currency::from(Currency::forCompany($unit->company_id));
+        $amount = number_format((float) $unit->rent_price);
+
+        return ($currency === Currency::USD ? '$'.$amount : $amount.' '.$currency->getSymbol()).'/mo';
     }
 }

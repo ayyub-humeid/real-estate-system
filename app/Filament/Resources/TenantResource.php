@@ -3,6 +3,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\Currency;
 use App\Filament\Resources\TenantResource\Pages;
 use App\Models\Tenant;
 use App\Models\User;
@@ -164,7 +165,7 @@ class TenantResource extends Resource
                         Forms\Components\TextInput::make('monthly_income')
                             ->label(__('tenant.fields.monthly_income'))
                             ->numeric()
-                            ->prefix('$')
+                            ->prefix(fn (Forms\Get $get, $record): string => Currency::symbolFor($get('company_id') ?: $record?->company_id))
                             ->step(0.01)
                             ->minValue(0),
 
@@ -405,7 +406,7 @@ class TenantResource extends Resource
                     ->toggleable(),
 
                 Tables\Columns\TextColumn::make('monthly_income')
-                    ->money('USD')
+                    ->money(fn ($record): string => Currency::forCompany($record->company_id))
                     ->sortable()
                     ->toggleable(),
 

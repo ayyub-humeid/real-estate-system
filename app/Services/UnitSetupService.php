@@ -158,7 +158,7 @@ class UnitSetupService
         }
         if (array_key_exists('type', $attributes) && filled($attributes['type']) && ! UnitType::isValid($attributes['type']))
             $this->invalid('type', __('Select a valid Unit type.'));
-        return collect($attributes)->only(['property_id', 'project_id', 'planned_unit_id', 'unit_number', 'type', 'bedrooms', 'bathrooms', 'sqft', 'actual_area', 'area_unit', 'location_label', 'description', 'is_featured'])->all();
+        return collect($attributes)->only(['property_id', 'project_id', 'planned_unit_id', 'unit_number', 'type', 'bedrooms', 'bathrooms', 'sqft', 'actual_area', 'area_unit', 'location_label', 'description', 'notes', 'is_featured', 'sale_price', 'sale_currency', 'rent_price', 'rent_currency'])->all();
     }
     private function authorize(User $actor, string $ability, object $record): void
     {

@@ -11,6 +11,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use League\Flysystem\UnableToReadFile;
 use Mpdf\Mpdf;
 use Mpdf\Output\Destination;
 
@@ -111,6 +112,7 @@ class ContractPdfService
     /** @param array<int, ContractSignature> $signatures */
     private function render(ContractVersion $version, bool $draft, array $signatures): string
     {
+        $this->allowSlowStorage();
         $version->loadMissing(['contract', 'templateVersion.template', 'parties.party', 'terms']);
         if (! $version->templateVersion) {
             $this->invalid('template_version_id', __('contract_domain.pdf.template_required'));
@@ -309,12 +311,11 @@ class ContractPdfService
      */
     private function localImageUri(?string $path, int $maxWidth, int $maxHeight): ?string
     {
-        if (! $path || ! Storage::disk(config('filesystems.default'))->exists($path)) {
+        $contents = $this->storedImage($path);
+        if ($contents === null) {
             return null;
         }
 
-        $disk = Storage::disk(config('filesystems.default'));
-        $contents = $disk->get($path);
         $dimensions = @getimagesizefromstring($contents);
         if (! $dimensions || ! $this->hasGd()) {
             return null;
@@ -361,11 +362,11 @@ class ContractPdfService
      */
     private function backgroundPath(?string $path): ?string
     {
-        if (! $path || ! Storage::disk(config('filesystems.default'))->exists($path)) {
+        $contents = $this->storedImage($path);
+        if ($contents === null) {
             return null;
         }
 
-        $contents = Storage::disk(config('filesystems.default'))->get($path);
         $dimensions = @getimagesizefromstring($contents);
         if (! $dimensions || ! $this->hasGd()) {
             return null;
@@ -408,6 +409,32 @@ class ContractPdfService
         imagedestroy($target);
 
         return is_file($cachedPath) ? $cachedPath : null;
+    }
+
+    /** Read in one request: on cloud storage a separate exists() check doubles the wait. */
+    private function storedImage(?string $path): ?string
+    {
+        if (! $path) {
+            return null;
+        }
+
+        try {
+            return Storage::disk(config('filesystems.default'))->get($path);
+        } catch (UnableToReadFile) {
+            return null;
+        }
+    }
+
+    /**
+     * Images and the finished PDF travel to and from cloud storage. On a slow
+     * connection the usual 30 seconds can end after the contract is saved but
+     * before the user is told, so allow longer. Workers without a limit keep none.
+     */
+    private function allowSlowStorage(): void
+    {
+        if ((int) ini_get('max_execution_time') > 0) {
+            set_time_limit(120);
+        }
     }
 
     /** Keep a missing image extension from becoming a production 500 error. */

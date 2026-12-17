@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\Currency;
 use App\Enums\{OfferRevisionStatus, OfferStatus, OpportunityType};
 use App\Filament\Resources\CrmOfferResource\{Pages, RelationManagers};
 use App\Models\{Company, CrmOffer, Listing, Opportunity, User};
@@ -86,7 +87,7 @@ class CrmOfferResource extends Resource
                     $set('transaction_type', $opportunity?->type?->value);
                     $set('unit_id', $opportunity?->unit_id);
                     $set('amount', $defaults['amount'] ?? null);
-                    $set('currency', $defaults['currency'] ?? 'USD');
+                    $set('currency', $defaults['currency'] ?? Currency::forCompany());
                 })
                 ->disabled(fn(?CrmOffer $record) => $record !== null),
             Forms\Components\Select::make('listing_id')

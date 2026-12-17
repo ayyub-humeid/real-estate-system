@@ -35,7 +35,7 @@ return [
         'approved_actual_costs' => 'Only approved costs counted — drafts excluded',
         'one_baseline_per_project' => 'Approved budget baselines across projects',
         'active_commitments_detail' => ':count committed | Drafts & cancelled excluded',
-        'completed_payments_detail' => ':count completed outgoing | :currency breakdown',
+        'completed_payments_detail' => 'Completed outgoing payments | breakdown by currency',
         'occupancy_percentage' => 'Rented vs all units that are not sold',
         'total_rented_units' => 'Units with an active lease contract',
         'sales_inventory' => 'Reserved: :reserved · Available: :ready',

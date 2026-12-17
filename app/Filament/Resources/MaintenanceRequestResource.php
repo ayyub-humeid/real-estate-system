@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\Currency;
 use App\Enums\MaintenancePriority;
 use App\Enums\MaintenanceStatus;
 use App\Filament\Resources\MaintenanceRequestResource\Pages;
@@ -178,11 +179,11 @@ public static function canViewAny(): bool
                                     Forms\Components\TextInput::make('estimated_cost')
                                         ->label(__('Estimated Cost'))
                                         ->numeric()
-                                        ->prefix('$'),
+                                        ->prefix(fn (Forms\Get $get, $record): string => Currency::symbolFor($get('company_id') ?: $record?->company_id)),
                                     Forms\Components\TextInput::make('actual_cost')
                                         ->label(__('Actual Cost'))
                                         ->numeric()
-                                        ->prefix('$'),
+                                        ->prefix(fn (Forms\Get $get, $record): string => Currency::symbolFor($get('company_id') ?: $record?->company_id)),
                                 ]),
 
                             Forms\Components\Section::make(__('Scheduling'))
@@ -232,9 +233,17 @@ public static function canViewAny(): bool
                     ->formatStateUsing(fn (?string $state): string => MaintenancePriority::labelFor($state)),
                 Tables\Columns\TextColumn::make('actual_cost')
                     ->label(__('Actual Cost'))
-                    ->money('USD')
+                    ->money(fn ($record): string => Currency::forCompany($record->company_id))
                     ->sortable()
-                    ->summarize(Tables\Columns\Summarizers\Sum::make()->money()),
+                    // Costs are in each company's own currency, so a super admin sees one total per currency.
+                    ->summarize(Tables\Columns\Summarizers\Summarizer::make()
+                        ->label(__('expense_domain.fields.total'))
+                        ->using(fn (\Illuminate\Database\Query\Builder $query): string => Currency::formatTotals($query
+                            ->selectRaw('company_id, SUM(actual_cost) as total')
+                            ->groupBy('company_id')
+                            ->get()
+                            ->groupBy(fn (object $row): string => Currency::forCompany($row->company_id))
+                            ->map->sum('total')))),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

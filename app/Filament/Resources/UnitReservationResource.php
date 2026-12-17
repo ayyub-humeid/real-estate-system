@@ -43,7 +43,7 @@ class UnitReservationResource extends Resource
             Forms\Components\Select::make('currency')
                 ->label(__('reservations.fields.currency'))
                 ->options(Currency::options())
-                ->default('USD')
+                ->default(fn (): string => Currency::forCompany())
                 ->native(false)
                 ->searchable()
                 ->required()

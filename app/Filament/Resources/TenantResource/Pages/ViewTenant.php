@@ -3,6 +3,7 @@
 
 namespace App\Filament\Resources\TenantResource\Pages;
 
+use App\Enums\Currency;
 use App\Filament\Resources\TenantResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ViewRecord;
@@ -227,7 +228,7 @@ class ViewTenant extends ViewRecord
 
                         Infolists\Components\TextEntry::make('monthly_income')
                             ->label(__('tenant.fields.monthly_income'))
-                            ->money('USD')
+                            ->money(fn ($record): string => Currency::forCompany($record->company_id))
                             ->icon('heroicon-m-banknotes')
                             ->badge()
                             ->color('success')

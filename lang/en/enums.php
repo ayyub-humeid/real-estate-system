@@ -4,6 +4,10 @@ return [
     'currency' => [
         'USD' => 'US Dollar ($)',
         'ILS' => 'Israeli Shekel (₪)',
+        'SAR' => 'Saudi Riyal (SAR)',
+        'JOD' => 'Jordanian Dinar (JOD)',
+        'AED' => 'UAE Dirham (AED)',
+        'EUR' => 'Euro (€)',
     ],
     'acquisition_status' => [
         'draft' => 'Draft',

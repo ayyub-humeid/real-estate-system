@@ -84,25 +84,25 @@ class UnitResource extends Resource
                         ->numeric()
                         ->minValue(0)
                         ->step(0.01)
-                        ->prefixIcon('heroicon-m-currency-dollar'),
+                        ->prefixIcon('heroicon-m-banknotes'),
                     Forms\Components\Select::make('sale_currency')
                         ->label(__('unit.fields.sale_currency'))
                         ->options(Currency::options())
-                        ->default('USD')
+                        ->default(fn (): string => Currency::forCompany())
                         ->native(false)
-                        ->prefixIcon('heroicon-m-currency-dollar'),
+                        ->prefixIcon('heroicon-m-banknotes'),
                     Forms\Components\TextInput::make('rent_price')
                         ->label(__('unit.fields.rent_price'))
                         ->numeric()
                         ->minValue(0)
                         ->step(0.01)
-                        ->prefixIcon('heroicon-m-currency-dollar'),
+                        ->prefixIcon('heroicon-m-banknotes'),
                     Forms\Components\Select::make('rent_currency')
                         ->label(__('unit.fields.rent_currency'))
                         ->options(Currency::options())
-                        ->default('USD')
+                        ->default(fn (): string => Currency::forCompany())
                         ->native(false)
-                        ->prefixIcon('heroicon-m-currency-dollar'),
+                        ->prefixIcon('heroicon-m-banknotes'),
 
                     Forms\Components\Select::make('type')
                         ->label(__('Type'))
@@ -294,13 +294,13 @@ class UnitResource extends Resource
 
                 Tables\Columns\TextColumn::make('sale_price')
                     ->label(__('unit.fields.sale_price'))
-                    ->money(fn(Unit $record) => $record->sale_currency ?? 'USD')
+                    ->money(fn(Unit $record) => $record->sale_currency ?: Currency::forCompany($record->company_id))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 Tables\Columns\TextColumn::make('rent_price')
                     ->label(__('unit.fields.rent_price'))
-                    ->money(fn(Unit $record) => $record->rent_currency ?? 'USD')
+                    ->money(fn(Unit $record) => $record->rent_currency ?: Currency::forCompany($record->company_id))
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 

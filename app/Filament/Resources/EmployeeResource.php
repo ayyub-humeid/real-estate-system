@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Enums\Currency;
 use App\Filament\Resources\EmployeeResource\Pages;
 use App\Models\Employee;
 use App\Models\Company;
@@ -159,7 +160,7 @@ class EmployeeResource extends Resource
                         Forms\Components\TextInput::make('salary')
                             ->label(__('employee.fields.salary'))
                             ->numeric()
-                            ->prefix('$')
+                            ->prefix(fn (Forms\Get $get, $record): string => Currency::symbolFor($get('company_id') ?: $record?->company_id))
                             ->step(0.01)
                             ->minValue(0)
                             ->visible(fn() => in_array(auth()->user()->role, ['super_admin', 'company_admin'])),
@@ -285,7 +286,7 @@ class EmployeeResource extends Resource
 
                         Infolists\Components\TextEntry::make('salary')
                             ->label(__('employee.fields.salary'))
-                            ->money('USD')
+                            ->money(fn ($record): string => Currency::forCompany($record->company_id))
                             ->badge()
                             ->color('success')
                             ->visible(fn() => in_array(auth()->user()->role, ['super_admin', 'company_admin'])),
@@ -392,7 +393,7 @@ class EmployeeResource extends Resource
 
                 Tables\Columns\TextColumn::make('salary')
                     ->label(__('employee.fields.salary'))
-                    ->money('USD')
+                    ->money(fn ($record): string => Currency::forCompany($record->company_id))
                     ->sortable()
                     ->toggleable()
                     ->visible(fn() => in_array(auth()->user()->role, ['super_admin', 'company_admin'])),
